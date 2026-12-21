@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f5f7">
+<title>PaceLab V5 · 赛段配速台</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#181c22;--muted:#646d7a;--line:#e4e7ea;--accent:#f44d19;--dark:#cb390a;--wash:#f5f6f8;--num:"Bahnschrift","Arial",sans-serif}
+body{margin:0;color:var(--ink);background:#f3f5f7;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{background:none;border:0;padding:0;font-weight:600;white-space:nowrap}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #f9764766;outline-offset:2px}button:active{transform:translateY(1px)}button, .control{transition:background .15s,color .15s,border-color .15s}
+svg{display:block}i{display:inline-flex;flex-shrink:0}i svg{width:17px;height:17px}h1,h2,p{margin:0}
+.wrap{width:min(1420px,95%);margin:auto}.flex,.headRow,.bar,h2,.link,.btn,.brand,.control,.subtitle,summary{display:flex;align-items:center}.headRow,.subtitle{justify-content:space-between}.push{margin-left:auto}.flex{gap:10px}
+header{background:white;border-bottom:1px solid var(--line)}.bar{height:72px}.brand{font:italic 900 29px/1 Arial,sans-serif;letter-spacing:-1.6px;gap:7px}.brand svg{width:40px}.brandText{font-weight:600;font-size:15px;padding-left:19px;margin-left:19px;border-left:1px solid #d4d7db;letter-spacing:.05em}
+.btn{justify-content:center;border:1px solid #dfe3e7;border-radius:9px;height:39px;background:white;gap:8px;padding:0 15px;font-size:13px}
+.btn:hover{background:#f4f6f8;border-color:#c4cbd3}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:#db400f}
+.actions{gap:12px}#status{font-size:12px;color:var(--muted);margin-right:10px;display:flex;align-items:center;gap:7px}#status:before{content:"";border-radius:100%;width:7px;height:7px;background:#24a371}#status.busy:before{background:var(--accent)}
+#examples i:last-child svg{width:14px}
+main.wrap{display:grid;grid-template-columns:clamp(348px,28.4vw,399px) minmax(0,1fr);gap:22px;align-items:start;padding:24px 0}
+.panel,dialog{background:white;border:1px solid #e2e5ea;border-radius:17px;box-shadow:0 2px 4px #23354a03}
+aside{padding:23px}.result{min-width:0;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+h2{font-size:18px;gap:9px;letter-spacing:-.3px;line-height:1.4}h2 i{color:var(--accent)}h2 svg,summary i:first-child svg{width:21px;height:21px}.link{font-size:12px;gap:5px;color:var(--muted);font-weight:500}.link:hover{color:var(--accent)}.link i svg{height:15px;width:15px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px;margin-top:16px}.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label,.subtitle b{display:block;font-size:13px;font-weight:500;color:#353c46}
+.control{border-radius:8px;border:1px solid #dbdfe5;background:#fff;height:41px;padding:0 11px;margin-top:6px;position:relative;gap:4px}.control:hover{border-color:#aeb5bf}.control:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #ff601714}.control:has(input:invalid){border-color:#d43917}
+.control input,.control select{width:100%;appearance:none;outline:0;border:0;background:none;min-width:0;height:100%;padding:0}.control input{font:600 16px/1 "Segoe UI",sans-serif;color:var(--ink);-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}.control small{color:#737b87;font-size:12px;font-weight:400;white-space:nowrap}
+.control select{font-size:13px;padding:0 23px 0 33px;position:absolute;inset:0;font-weight:500}.control i{pointer-events:none;color:#656d78}.control i:last-child{margin-left:auto}.control i:last-child svg{width:14px}
+.subtitle{margin:19px 0 8px}#mass{color:var(--muted);font-size:12px}
+#positions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#positions button{color:#454e59;font-weight:500;font-size:12px;border-radius:9px;border:1px solid var(--line);padding:7px 0 8px;display:grid;justify-items:center;gap:3px;position:relative}
+#positions button:hover{border-color:#ff925d}#positions svg{height:45px;width:95%;overflow:visible}#positions [aria-pressed=true]{border-color:var(--accent);color:#e3440e;background:#fff5ee;box-shadow:inset 0 0 0 .4px var(--accent);font-weight:600}
+#poseNote{color:var(--muted);font-size:12px;margin:10px 0 16px;line-height:1.55}
+.estbox{border-radius:11px;background:#f5f6f8;padding:12px 14px 14px;margin-top:16px;font-size:12px;color:#606977}.estbox .link{gap:2px}.estbox .link i svg{width:12px}#mode{font-weight:600;color:#393f49}#mode.manual{color:var(--dark)}.estvals{display:flex;gap:12px;margin-top:10px}.estvals>div{width:50%;line-height:1.5}.estvals>div+div{border-left:1px solid #dce1e6;padding-left:20px}.estvals b{display:block;font:600 20px/1.1 var(--num);color:var(--ink);padding-top:4px}.estvals small{font:400 13px/1.1 Arial}
+.subdiv,details{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+summary{font-size:14px;gap:9px;font-weight:600;list-style:none}::-webkit-details-marker{display:none}summary i:last-child{margin-left:auto}details[open] summary i:last-child{transform:rotate(180deg)}details p{margin-top:14px;color:var(--muted);font-size:12px}
+.hero{color:white;border-radius:18px;background:linear-gradient(110deg,#181c21 10%,#252a30 100%);position:relative;overflow:hidden;padding:24px 30px 25px;isolation:isolate}
+#terrain{position:absolute;z-index:-1;top:0;right:0;width:71%;height:100%;mask-image:linear-gradient(90deg,transparent,black 52%);pointer-events:none}
+.routeHead{gap:12px}h1{font-size:24px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#type{flex-shrink:0;font-size:11px;color:#e2e5e8;padding:2px 8px;background:#ffffff14;border:1px solid #ffffff1e;border-radius:5px}
+#edit{color:white;border-color:#ffffff42;background:#24282dc9;font-weight:500;height:34px;font-size:12px;padding:0 12px;border-radius:8px;backdrop-filter:blur(4px)}#edit:hover{background:#464b51}#edit svg{width:15px}
+#facts,#legend,#facts span,#legend span,#delta:not(:empty){display:flex;align-items:center}#facts{font-size:13px;gap:20px;margin:9px 0 30px;color:#d4d7dc;flex-wrap:wrap}#facts span{gap:6px}#facts i{color:#b9bfc8}#facts svg{width:16px;height:16px}
+.numbers{display:grid;grid-template-columns:1.5fr 1.1fr 1fr .85fr;align-items:end;gap:10px;transition:opacity .15s}
+.numbers>div{display:grid;gap:9px}.numbers>div:not(:first-child){padding-bottom:4px}
+.numbers span{color:#c4c9d0;font-size:13px}.numbers .big>div{display:flex;gap:10px;align-items:center}.numbers .big span:first-child{color:#fff}.numbers strong{font:600 33px/.98 var(--num);display:block;letter-spacing:-1.3px;white-space:nowrap}.numbers small{font:500 14px/1 var(--num);color:#cdd2db;letter-spacing:0}
+.big strong{font-size:clamp(48px,4.2vw,62px);letter-spacing:-2.8px}.numbers.long .big strong{font-size:clamp(38px,3.4vw,52px)}#delta:not(:empty){background:#3ad99621;color:#65e7ac;border-radius:5px;font-size:12px;padding:2px 7px;font-weight:600;gap:3px}#delta svg{width:13px;height:13px}
+.chartPanel,.plan{padding:21px 25px 15px}.tabs{display:flex;align-items:center;gap:2px;padding:3px;background:#f1f3f6;border-radius:9px}.tabs button{padding:5px 15px;line-height:1.45;color:#626a77;font-size:13px;border-radius:7px;font-weight:500}.tabs button:hover{color:#171c22}.tabs button[aria-pressed=true]{background:white;color:#161a20;box-shadow:0 1px 4px #212b4321;font-weight:600}
+#legend{gap:20px;font-size:12px;margin:15px 0 5px;color:#5b6472;flex-wrap:wrap}#legend span{gap:7px}#legend em{width:18px;height:3px;border-radius:2px;background:var(--accent)}#legend .dash{border-top:2px dashed #8792a3;background:none;height:0}#legend .area{background:#ced4dd;width:12px;height:10px}
+#plot{height:clamp(220px,17vw,280px);position:relative;cursor:crosshair;touch-action:pan-y}#chart{width:100%;height:100%;overflow:visible}
+#cursor{position:absolute;top:25px;bottom:33px;border-left:1px solid #66707d;pointer-events:none}#tooltip{pointer-events:none;position:absolute;font-size:12px;background:#1e232af5;box-shadow:0 5px 22px #0002;border-radius:9px;padding:10px 14px;color:#f4f5f6;line-height:1.9;top:18px;z-index:1}#tooltip b{color:#ff9065}
+.scroll{overflow:auto;margin:14px -5px 0}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}th{font-size:12px;font-weight:500;color:#677181;background:#f6f7f9;padding:9px 11px}th:first-child,td:first-child{text-align:left;border-radius:7px 0 0 7px}th:last-child{border-radius:0 7px 7px 0}
+td{padding:13px 11px;font-weight:500}tr+tr{border-top:1px solid #eceff2}tbody tr:hover,tbody tr.focus{background:#fff8f3}.index{font-weight:600;background:#f2f4f6;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;min-width:25px;height:24px;font-size:12px;color:#4b5664}td b{color:#e4460e;font-weight:700;font-size:15px}
+.barCell{display:flex;align-items:center;justify-content:flex-end;gap:10px}.mini{display:inline-block;background:#edf0f3;border-radius:4px;height:6px;width:56px}.mini i{display:block;height:6px;background:#ff6a33;border-radius:4px}
+.note{border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}.note b{color:#303942;font-weight:600}.fine{font-size:12px;color:#737c89;display:flex;align-items:center;gap:5px;padding:0 3px;flex-wrap:wrap}.fine button{color:#484f58;text-decoration:underline;text-underline-offset:3px}
+#alerts:empty,#errors:empty,.mobile,#shade{display:none}#alerts,#errors,.notice{background:#fff3e7;color:#873909;font-size:13px;line-height:1.65;border-radius:9px;padding:10px 14px}#errors{margin-top:16px}
+dialog{width:min(92vw,500px);margin:auto;max-height:89dvh;padding:24px;color:var(--ink);border:none;box-shadow:0 20px 70px #19243620}dialog::backdrop,#shade{background:#11172066;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}
+#close svg{width:22px;height:22px}#content{margin-top:18px}#content p{margin:10px 0;color:#59626d;line-height:1.75;font-size:13px}#content h3{font-size:14px;margin:18px 0 4px}.foot{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}.option{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px auto}.option:hover{background:#fff6f2;border-color:var(--accent)}.option small{display:block;font-size:12px;color:var(--muted);margin-top:5px;font-weight:400}.editRow{display:grid;grid-template-columns:24px 1fr 1fr 24px;gap:10px;align-items:center;margin-bottom:9px}.editRow .control{margin:0}.editRow button{justify-content:center}.editRow:first-child{color:var(--muted);font-size:12px}#routeName{font-size:14px}#editRows{margin:16px 0}.check{display:flex;align-items:center;gap:6px;margin-top:18px}.check input{accent-color:var(--accent);height:16px;width:16px;margin:0}.check small{margin-left:auto;font-size:13px}.manualValue:disabled{color:#89909a}
+@media(min-width:1500px){aside{padding:26px}.hero{padding:30px 34px}.result{gap:22px}main.wrap{gap:26px}.chartPanel,.plan{padding:24px 30px 18px}}
+@media(max-width:1190px){.wrap{width:96%}main.wrap{gap:16px;grid-template-columns:332px minmax(0,1fr)}aside{padding:18px}.hero{padding:22px}.chartPanel,.plan{padding:18px}.result{gap:15px}.numbers strong{font-size:27px}.numbers .big strong{font-size:46px}.numbers span{font-size:12px}.numbers small{font-size:12px}.numbers{gap:7px}.mini{display:none}.numbers .big>div{gap:6px}.control{padding:0 9px}.fields{gap:11px 9px}th,td{padding:10px 8px}}
+@media(max-width:1020px){.wrap{width:94%}main.wrap{grid-template-columns:minmax(0,1fr);max-width:870px;margin:auto;padding-top:16px}.mobile{display:flex}aside{display:none}body.setting{overflow:hidden}body.setting #shade{display:block;position:fixed;inset:0;z-index:8}body.setting aside{display:block;position:fixed;inset:0 0 0 auto;z-index:9;overflow:auto;width:min(420px,100%);border-radius:0;padding:22px}#openSettings{height:55px;justify-content:start;padding:0 18px;border-radius:13px;color:#353c44;gap:10px}#openSettings i:first-child{color:var(--accent)}#openSettings span{color:var(--muted);font-weight:400;margin-left:auto;font-size:12px}#reset{margin-left:auto;margin-right:18px}#closeSettings{color:var(--dark);font-weight:bold}#btnRun{width:100%;margin-top:20px;height:45px}#status{display:none}.bar{height:64px}}
+@media(max-width:690px){.brandText{display:none}.brand{font-size:23px;gap:4px}.brand svg{width:33px}.actions{gap:7px}.actions .btn{font-size:12px;height:35px;padding:0 11px;gap:6px}#examples i{display:none}.bar{height:58px}h1{font-size:19px}h2{font-size:16px;gap:6px}.result{gap:12px}.panel,.hero{border-radius:14px}.hero{padding:18px}.routeHead{gap:7px}#edit{height:30px;padding:0 9px;gap:5px;font-size:11px}#facts{font-size:12px;gap:6px 14px;margin:10px 0 19px}#facts span{gap:4px}#facts span:last-child{display:none}.numbers{grid-template-columns:1.15fr 1fr;gap:17px 8px}.numbers>div{gap:7px}.numbers>div:not(:first-child){padding-bottom:1px}.numbers .big strong{font-size:40px;letter-spacing:-1.5px}.numbers.long .big strong{font-size:33px}.numbers strong{font-size:24px;letter-spacing:-.8px}#delta:not(:empty){font-size:11px;padding:2px 4px}.chartPanel,.plan{padding:15px 13px 10px}.tabs button{padding:5px 10px;font-size:12px}#plot{height:213px}#legend{gap:12px;font-size:11px}.scroll{margin:12px 0 0}.mini{display:none}#terrain{width:85%;opacity:.68}.fine{font-size:11px}table{font-size:13px}td,th{padding:10px 7px}td b{font-size:13px}th:first-child,td:first-child{position:sticky;left:0;background:white}.note{gap:5px 10px}.wrap{width:93%}dialog{padding:18px}.headRow h2 i svg{width:18px}.btn#openSettings{padding:0 12px;gap:6px}}
+@media(max-width:380px){body.setting aside{padding:16px}.tabs button{padding:5px 7px}.brand{font-size:21px}.brand svg{width:27px}.actions .btn{padding:0 8px}.hero{padding:15px}#type{display:none}.numbers .big>div{gap:3px}#facts{gap:10px}#openSettings span{font-size:11px}#delta i{display:none}}
+
+@media(max-width:1190px){
+ #terrain{width:54%;mask-image:linear-gradient(90deg,transparent 0%,black 58%)}
+}
+@media(max-width:690px){
+ #terrain{width:100%;mask-image:linear-gradient(90deg,transparent 10%,#0005 68%,black)}
+ #terrain>g:last-child{display:none}
+ .plan table,.plan tbody{display:block;width:100%}.plan thead{display:none}
+ .plan tr{display:grid;grid-template-columns:28px 1fr 1fr 1fr;gap:10px 6px;padding:12px 0}.plan td{padding:0;text-align:left;font-size:13px;position:static;background:none}
+ .plan td:first-child{grid-row:1 / 3;padding-top:4px}
+ .plan td:not(:first-child):before{content:attr(data-label);display:block;font-weight:400;color:var(--muted);font-size:11px;margin-bottom:2px}
+ .barCell{justify-content:start}.plan .scroll{margin:4px 0 0}.plan .note{font-size:11px;justify-content:space-between}.note span.push{margin:0}
+ .plan td:nth-child(4),.plan td:nth-child(7){text-align:right}.plan td:nth-child(4) .barCell{justify-content:flex-end}
+ .plan td:nth-child(3),.plan td:nth-child(6){padding-left:6px}
+ #openSettings{border-color:#f5bfae}#openSettings b{color:#cf410e}
+ .check small{font-size:11px}.check{font-size:12px}.control input,.control select{font-size:16px}.control select{font-size:13px}
+}
+@media(max-width:365px){
+ .plan td{font-size:12px}.plan tr{grid-template-columns:23px 1fr 1fr 1fr;gap:10px 4px}.plan .index{min-width:21px}.plan td:nth-child(6){padding-left:0}
+ .estvals>div+div{padding-left:11px}.check{flex-wrap:wrap}
+ #positions button{font-size:11px}.three .control{padding:0 6px}.control small{font-size:11px}
+}
+
+[hidden]{display:none!important}
+
+
+#draftChoices{margin-top:14px}#draftChoices button{flex:1;padding:7px 3px;font-size:12px}
+#draftChoices button[aria-pressed=true],#steady,.benchbar .link{color:var(--dark)}
+#draftExtra{margin-top:12px}#draftExtra b{color:var(--dark)}#draftExtra input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--accent)}#draftSummary,.tinyNote{font-size:12px;color:var(--muted);margin-top:8px}
+#groupOptions .check{margin-top:9px}#train,.lineup{display:flex;align-items:end;gap:6px;flex-direction:row-reverse;justify-content:center;margin:12px 0}
+#train span,.lineup span{color:#79818c;text-align:center;max-width:72px;flex:1;min-width:0;font:500 12px var(--num);white-space:nowrap}
+#train .me,.lineup .me{color:var(--accent)}#train svg,.lineup svg{width:100%;margin-bottom:3px}
+.energy{padding:21px 25px 15px}#part,.fields label>select{border-radius:8px;border:1px solid #dce1e6;background:#fff;padding:6px 9px;font-size:13px;font-weight:500}
+.fields label>select{display:block;margin-top:6px;width:100%;height:41px}
+.energyMeta{font-size:13px;margin:12px 0 14px;color:var(--muted);flex-wrap:wrap}.energyMeta b,.lossLine b{color:#36414e;font-weight:600}.saving{margin-left:auto;color:#117567;display:inline-flex;gap:5px;align-items:center}
+.budgetBar{height:11px;display:flex;gap:2px;overflow:hidden;border-radius:4px}.budgetBar span{min-width:0}.splits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.splits span,.splits small{font-size:12px;color:var(--muted)}.splits span{display:flex;gap:6px;align-items:center}.splits i{width:8px;height:8px;border-radius:50%}.splits b{font:600 23px/1.2 var(--num);letter-spacing:-.6px}.splits>div>div{display:flex;gap:8px;align-items:baseline;margin-top:6px;flex-wrap:wrap}
+.lossLine{border-top:1px solid var(--line);padding-top:12px;display:flex;font-size:12px;color:var(--muted);gap:6px 22px;flex-wrap:wrap}
+.benchFields input{font-size:15px}
+.benchDialog{width:min(590px,94vw)}.benchbar{justify-content:space-between}.benchFields{grid-template-columns:repeat(3,minmax(0,1fr))}.benchCards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.benchCards>div{background:#252a30;color:white;border-radius:12px;padding:15px 18px}.benchCards>div+div{background:#e94710}.benchCards span,.benchCards .flex{font-size:13px}.benchCards strong{display:block;margin:6px 0 12px;font:600 28px/1 var(--num)}.benchCards .flex span{min-width:37px;text-align:right}
+@media(max-width:1190px){.energy{padding:18px}.splits>div>div{gap:4px}.splits b{font-size:20px}.splits small{font-size:11px}}
+@media(max-width:760px){.brandText{display:none}.actions .wide{display:none}#openCheck i{display:none}.energy{padding:15px}.splits{grid-template-columns:1fr 1fr;gap:14px}.saving{margin:0}.lossLine{gap:5px;flex-direction:column}.budgetBar{height:9px}.benchFields{grid-template-columns:repeat(2,minmax(0,1fr))}.benchCards>div{padding:12px}.benchCards .flex{gap:3px;font-size:12px}.benchCards span{font-size:11px}.benchCards strong{font-size:22px}.lineup{gap:1px}.lineup span{font-size:10px}}
+@media(max-width:450px){.actions .btn{padding:0 8px;gap:4px}.brand{font-size:21px}.brand svg{width:28px}.energy .headRow .flex{gap:5px}.energy .headRow h2{gap:4px}#part{font-size:12px;padding:5px}.energyMeta{font-size:12px}.lineup span{white-space:normal}.benchCards>div{padding:10px}.benchCards .flex span{min-width:29px}}
+@media(max-width:365px){.actions i,.energy h2>i{display:none}.actions .btn{padding:0 6px}.brand svg{width:22px}.brand{font-size:19px}.actions{gap:4px}.benchCards span,.benchCards .flex{font-size:10px}.benchCards strong{font-size:18px}.benchCards>div{padding:8px}}
+
+#climbDialog{width:min(934px,95vw);padding:26px 29px;max-height:94dvh}
+#resetCheck{font-size:13px;margin-right:6px}
+#applyCheck{width:100%;height:42px;margin-top:16px;font-size:14px}
+.transferHint{color:var(--muted);font-size:12px;text-align:center;margin-top:7px}
+#climbRecord{background:#fff;border-radius:12px;border:1px solid var(--line);padding:13px 18px;display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center;font-size:13px;color:var(--muted)}
+#climbRecord b{color:var(--ink)}#undoCheck{color:var(--dark);margin-left:auto}
+.climbTop h2{font-size:21px}#closeCheck svg{width:22px;height:22px}.climbIntro{margin:6px 0 22px;color:var(--muted);font-size:13px}
+.checkGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:30px}
+#climbForm,#checkResult{min-width:0}#checkResult:focus{outline:none}
+.checkGrid h3{margin:0;font-weight:650;font-size:16px;letter-spacing:-.3px}.checkGrid .fields{gap:12px;margin-top:12px}
+.checkGrid .link{color:var(--dark);font-weight:500}.checkGrid .control{height:40px;margin-top:5px}.checkGrid select{height:40px!important;margin-top:5px!important;padding:0 8px!important}
+#checkBody,#checkSelect,#checkTime{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#computed{margin-top:13px;background:#f4f6f8;justify-content:space-between;color:#687180;font-size:12px;padding:11px 12px;gap:5px;border-radius:9px;flex-wrap:wrap}
+#computed b{font-weight:600;color:#353e4b}#climbForm>.subCheck{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.spanAll{grid-column:1/-1;font-size:13px}.spanAll .headRow{color:#353c46;font-weight:500}
+#routeContext,#windHint{font-size:12px;color:var(--muted);font-weight:400}
+.typeSwitch{display:flex;align-items:center;height:19.5px}
+.typeSwitch button{display:flex;align-items:center;color:#747d88;font-size:13px;line-height:1;font-weight:400}
+.typeSwitch button+button:before{content:'';height:12px;border-left:1px solid #d6dae0;margin:0 10px}
+.typeSwitch button[aria-pressed=true]{color:var(--dark);font-weight:600}.typeSwitch button:hover{text-decoration:underline}
+#checkEnv,#qcWhy{padding-top:14px;margin-top:16px}#checkEnv summary{font-size:13px;gap:7px}#checkEnv #windHint{margin-left:auto}#checkEnv summary i:last-child{margin-left:0}
+#checkEnv summary i:first-child svg{width:17px}#checkEnv p,#qcWhy p{margin-top:9px;line-height:1.75}
+.jump{display:none}
+.verdict{background:linear-gradient(122deg,#181c21,#2b333c);padding:19px 22px;border-radius:14px;color:#f7f9fc;font-size:13px}
+.verdictTag{background:#3ad99621;color:#6ceab0;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:500}.verdictTag.outside{background:#ffad5124;color:#ffbd86}
+.qcNum{font:600 54px/.98 var(--num);letter-spacing:-2px;margin-top:8px}.qcNum small{font:500 21px var(--num);letter-spacing:0;margin-left:-4px}
+.compareLine{margin-top:6px;display:flex;align-items:center;gap:12px;color:#d8dee5}
+.compareLine b{color:white;font-size:14px;font-weight:600;border-left:1px solid #ffffff3d;padding-left:12px}
+.qcAxis{height:7px;border-radius:4px;background:#ffffff24;position:relative;margin:21px 0 12px}
+.qcAxis div{height:100%;position:absolute;background:#76d7b3;border-radius:5px}
+.qcAxis i,.qcAxis b{position:absolute;top:50%;transform:translate(-50%,-50%);background:white}
+.qcAxis i{height:15px;width:2px;left:50%}.qcAxis b{height:13px;width:13px;border-radius:50%;border:2px solid white;background:var(--accent)}
+.qcLabels{color:#d7dde5;font-size:12px}.qcLabels span:last-child{font-weight:600;color:white;font-size:13px}
+.quickBreak{padding:17px 18px 12px;border:1px solid var(--line);border-radius:13px;margin:14px 0}
+.quickBreak .headRow span{font-size:13px;color:#286ab8}.quickBreak .headRow b{font:600 21px var(--num);vertical-align:middle;margin-left:4px}
+.quickBreak .budgetBar{margin:12px 0;height:9px}
+.quickRow{display:grid;grid-template-columns:10px 1fr 78px 54px;gap:7px;font-size:13px;color:#475362;align-items:center;padding:4px 0}
+.quickRow b,.quickRow span{text-align:right}.quickRow b{font-size:14px;color:var(--ink);font-weight:600}.quickRow i{width:8px;height:8px;border-radius:50%}
+.windCall{font-size:13px;color:#374f70;background:#eff5fd;border-radius:9px;padding:11px 14px}
+.qcAdvice{color:var(--muted);margin-top:10px;font-size:12px;line-height:1.65}#qcWhy summary{font-size:13px;font-weight:500}
+.checkEmpty{display:grid;background:#f6f7f9;border-radius:12px;padding:32px 16px;gap:10px;color:var(--muted);text-align:center;justify-items:center;font-size:13px}.checkEmpty svg{width:30px;height:30px;color:var(--accent)}
+@media(max-width:880px){#climbDialog{padding:20px}.checkGrid{gap:17px}.checkGrid .control{padding:0 7px}#checkSelect select{padding:0 3px!important;font-size:12px}.verdict{padding:16px}.checkGrid .control small{font-size:11px}#computed{padding:10px 8px}}
+@media(max-width:760px){#climbDialog{width:min(95vw,500px);padding:0 17px 20px}.climbTop{position:sticky;top:0;z-index:5;background:white;padding:16px 0 9px}.climbTop h2{font-size:18px}.climbIntro{margin:0 0 14px;font-size:12px}.checkGrid{grid-template-columns:1fr;gap:18px}.jump{display:flex;width:100%;margin-top:15px}#checkResult{scroll-margin-top:60px}.checkGrid .fields{gap:10px}.checkGrid .control input{font-size:16px}.checkGrid .control{height:38px}.checkGrid h3{font-size:15px}.qcNum{font-size:46px}.qcLabels,.qcLabels span:last-child{font-size:12px}#checkBody,#checkSelect,#checkTime{gap:6px}#checkEnv summary{gap:4px}.compareLine{gap:8px}.compareLine b{font-size:13px;padding-left:8px}}
+@media(max-width:410px){.brand{font-size:19px}.brand svg{width:25px}.actions{gap:5px}.actions .btn{padding:0 6px;font-size:12px}.actions #import i{display:none}#computed{font-size:11px;gap:4px}#checkSelect{grid-template-columns:1fr 1fr}#checkSelect label:last-child{grid-column:1/-1}.checkGrid .control{padding:0 6px}.climbTop h2{font-size:17px}#windHint{display:none}#checkEnv summary i:last-child{margin-left:auto}.verdictTag{font-size:11px}.verdict{padding:14px}.quickBreak{padding:13px}.quickRow{grid-template-columns:10px 1fr 64px 49px}.typeSwitch button+button:before{margin:0 7px}}
+@media(max-width:345px){.brand{font-size:17px}.brand svg{width:19px}.actions .btn{padding:0 5px;font-size:11px}.checkGrid label,.typeSwitch button{font-size:12px}#climbDialog{padding:0 12px 15px}#computed{font-size:10px}.qcLabels,.qcLabels span:last-child{font-size:11px}.compareLine,.compareLine b{font-size:12px}}
+
+.routeTools{gap:9px;flex:none}
+.routeTools #import,.routeTools #edit{height:36px;padding:0 14px;font-size:13px;gap:7px;border-radius:8px}
+.routeTools #import svg{width:16px}
+.routeDialog{width:min(94vw,570px);padding:24px}
+#routeTabs{margin-bottom:16px}#routeTabs button{flex:1;height:34px}
+#routePreview{margin:14px 0;background:#f6f7f9;border-radius:10px;padding:12px 14px;font-size:12px;color:var(--muted)}
+#routePreview .flex{gap:6px 16px;flex-wrap:wrap}#routePreview b{color:var(--ink)}#routePreview svg{width:100%;height:64px;margin-top:10px}
+#routeForm .editRow{grid-template-columns:24px 1fr 1fr 73px}
+.rowActions{display:flex;justify-content:space-between;align-items:center;gap:6px}.rowActions button{padding:6px 3px}
+#routeForm #add,#routeForm #autoSplit{color:var(--dark);font-size:13px}
+#routeForm #editError{color:var(--dark)}#routeForm #editError:empty{display:none}
+#routeForm .foot{position:sticky;bottom:-24px;padding:12px 0 18px;margin:0 0 -16px;background:white;border-top:1px solid var(--line)}
+@media(max-width:760px){.actions #examples .wide{display:inline}.actions #openCheck i{display:inline-flex}.actions .btn{font-size:12px;padding:0 10px}.actions{gap:8px}}
+@media(max-width:690px){
+ .routeHead{flex-wrap:wrap;gap:9px}.routeHead h1{max-width:calc(100% - 102px)}.routeHead #type{display:inline-block}
+ .routeTools{width:100%;margin-top:2px}.routeTools #import,.routeTools #edit{flex:1;padding:0 6px;height:34px;font-size:12px}
+ #facts{margin:13px 0 20px;gap:6px 11px}#facts span:last-child{display:flex}
+ .routeDialog{padding:17px}.routeDialog #routeForm .foot{bottom:-17px}
+ #routeForm .editRow{grid-template-columns:17px 1.13fr 1fr 59px;gap:6px}.rowActions{gap:3px}.rowActions button{padding:8px 0}
+ #routeForm .control{padding:0 6px;font-size:12px}#routeForm .control input{font-size:14px}
+ #routePreview{padding:10px}#routePreview .flex{gap:4px 9px}
+}
+@media(max-width:405px){.actions #openCheck i{display:none}.actions .btn{padding:0 8px}.actions{gap:5px}#facts{font-size:11px;gap:6px 10px}#facts span{gap:3px}#facts svg{width:13px}}
+@media(max-width:355px){.actions #examples .wide{display:none}#facts{gap:4px 7px}.routeDialog{padding:12px}.routeDialog #routeForm .foot{bottom:-12px}#routeForm .editRow{gap:4px}}
+.recoverSetting{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:16px;cursor:pointer;font-size:13px;font-weight:600}
+.recoverSetting small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:4px}
+#recovery{appearance:none;flex:none;cursor:pointer;border:none;width:37px;height:21px;padding:3px;border-radius:30px;background:#acb5c0;margin:0}
+#recovery:checked{background:var(--accent)}#recovery:before{content:'';display:block;background:white;border-radius:50%;width:15px;height:15px;transition:transform .16s}
+#recovery:checked:before{transform:translateX(16px)}
+#summary{gap:7px 17px}.note b.recovered,.recovered,#recoveryInfo b{color:#07805d}
+#recoveryInfo{margin:10px 0 1px;font-size:12px;line-height:1.7;color:#576270;background:#f5f7f8;padding:9px 12px;border-radius:8px}
+td small.recovered{display:block;font-size:11px;font-weight:600}
+.routeTools #recrop{color:white;border-color:#ffffff42;background:#24282ddd;gap:7px;font-weight:500;height:36px;font-size:13px;padding:0 13px;border-radius:8px}
+#recrop:hover{background:#464b51}#recrop svg{width:16px}
+dialog.cropDialog{width:min(840px,95vw);padding:26px;max-height:94dvh}
+.cropDialog #content{margin-top:9px}
+.cropFile{color:var(--muted);font-size:13px;gap:12px}
+.cropFile b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cropFile span{white-space:nowrap;color:var(--ink)}
+.cropBox{background:#f6f7fa;border:1px solid var(--line);padding:15px 21px 12px;margin-top:16px;border-radius:14px}
+#cropAlt{color:var(--muted);font-size:12px;font-weight:400}
+@media(max-width:500px){#cropAlt{display:none}}
+.cropBox .headRow,.hillsTitle{font-size:14px;gap:16px}.cropBox .link{color:var(--dark)}
+.cropDialog button:disabled{opacity:.42;cursor:default}
+#profileSelect{height:clamp(116px,22vh,185px);position:relative;touch-action:none;user-select:none;cursor:crosshair;margin:18px 0 9px;border-bottom:1px solid #c4cbd6}
+#cropSvg{display:block;width:100%;height:100%}
+.grip{width:2px;position:absolute;background:var(--accent);transform:translateX(-50%);inset:0 auto;cursor:ew-resize}
+.grip:before,.grip:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.grip:before{width:18px;height:34px;border-radius:7px;border:2px solid white;background:var(--accent);box-shadow:0 2px 5px #46362b30}
+.grip:after{width:3px;height:13px;border-left:1px solid white;border-right:1px solid white}
+#cropTicks{color:var(--muted);font:12px/1.3 var(--num);justify-content:space-between}
+.cropTip{color:var(--muted);font-size:12px;margin:10px 0 16px}
+.cropFields,.cropFields label,#cropStats,.hill span{display:flex;align-items:center}
+.cropFields{gap:20px}.cropFields label{gap:10px;font-size:13px;white-space:nowrap}.cropFields .control{width:136px;margin:0}
+.cropFields .link{color:var(--dark);white-space:nowrap;margin-left:auto}
+#cropStats{gap:22px;flex-wrap:wrap;margin:14px 0 19px;color:var(--muted);font-size:13px}
+#cropStats b{font-size:15px;color:var(--ink);padding-left:4px;font-family:var(--num)}
+#cropStats .cropError{color:var(--dark)}
+.hillsTitle small,.hill small{color:var(--muted);font-weight:400;font-size:12px}
+.hillList{display:grid;grid-template-columns:repeat(auto-fit,minmax(206px,1fr));gap:10px;max-height:224px;overflow:auto;margin:11px 0 0;padding:1px}
+.hill{display:flex;text-align:left;align-items:stretch;flex-direction:column;gap:6px;padding:13px 15px;border-radius:11px;border:1px solid #dce1e7;font-size:13px}
+.hill span{gap:7px;font-weight:600}.hill span i{color:var(--accent)}.hill strong{margin-left:auto;color:var(--dark);font:600 16px/1 var(--num)}.hill b{font:600 14px/1.25 var(--num)}
+.hill[aria-pressed=true],.hill:hover{background:#fff6f1;border-color:var(--accent)}
+.cropDialog .foot{background:white;border-top:1px solid var(--line);padding:14px 0 18px;margin:20px 0 -18px;position:sticky;bottom:-26px;z-index:1}
+@media(max-width:1100px){.routeHead:has(#recrop:not([hidden])){flex-wrap:wrap}}
+@media(max-width:690px){
+ .routeTools #recrop{flex:1;font-size:12px;height:34px;padding:0 5px}.routeTools:has(#recrop:not([hidden])){gap:6px}.routeTools:has(#recrop:not([hidden])) .btn{gap:4px}
+ .cropDialog #content{margin-top:6px}dialog.cropDialog{padding:16px}.cropBox{padding:13px 15px 10px;margin-top:12px}
+ .cropBox .headRow{gap:10px;font-size:13px}.cropTip{font-size:11px;margin:8px 0 12px}
+ #profileSelect{height:132px;margin-top:14px}#cropTicks{font-size:10px}
+ .cropFields{gap:8px}.cropFields label{flex:1;min-width:0;display:block;font-size:12px}.cropFields .control{width:100%;padding:0 7px;margin-top:5px;height:35px}.cropFields input{font-size:14px}.cropFields .link{margin-top:22px}
+ #cropStats{gap:5px 10px;justify-content:space-between;font-size:11px;margin:12px 0 16px}#cropStats b{font-size:13px;padding:0}
+ .hillList{grid-template-columns:1fr 1fr;gap:6px;max-height:182px}.hill{padding:10px 8px;gap:5px;font-size:12px}.hill span{gap:4px}.hill small{font-size:10px}.hill b,.hill strong{font-size:13px}
+ .cropDialog .foot{margin:14px 0 -12px;padding:10px 0 12px;bottom:-16px}.cropDialog .foot .btn{height:38px;padding:0 12px}
+ #legend{gap:7px 11px}#summary{gap:6px 11px}td small.recovered{display:inline-block;margin-left:6px}
+}
+@media(max-width:390px){.routeTools:has(#recrop:not([hidden])) .btn i{display:none}.hillList{grid-template-columns:1fr}.hill{display:grid;grid-template-columns:1fr 1fr}.hill span{grid-column:1/-1}.hill b{text-align:right}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 48 34" width="44" aria-hidden="true"><path fill="#ff511f" d="M0 30 18 3h9L9 30zm13 0L31 3h10L23 30zm14 0 10-15 6 8-5 7z"/></svg>PaceLab</div>
+ <div class="brandText">赛段配速台</div>
+ <div class="push flex actions"><span id="status" role="status">本地计算</span>
+ <button id="openCheck" class="btn"><i data-icon="pulse"></i>简易计算检查</button>
+ <button id="examples" class="btn"><i data-icon="layers"></i><span>示例<span class="wide">赛段</span></span><i data-icon="down"></i></button>
+ </div>
+</div></header>
+<main class="wrap">
+<aside class="panel" id="settings">
+ <div class="headRow"><h2><i data-icon="user"></i>骑手与装备</h2><button class="link" id="reset"><i data-icon="reset"></i>重置</button><button class="link mobile" id="closeSettings">完成</button></div>
+ <form id="rider" autocomplete="off">
+ <div class="fields three" id="bodyFields"></div>
+ <div class="subtitle"><b>人车配置</b><span id="mass"></span></div>
+ <div id="positions" role="group" aria-label="选择最接近的骑姿和装备"></div>
+ <div id="poseNote"></div>
+ <div class="fields">
+ <label>路面状况<span class="control"><i data-icon="road"></i><select id="surface"></select><i data-icon="down"></i></span></label>
+ <label>轮胎类型<span class="control"><i data-icon="tire"></i><select id="tire"></select><i data-icon="down"></i></span></label>
+ </div>
+ <div class="estbox">
+ <div class="flex"><span id="mode">自动估算</span><button class="link push" type="button" id="calibrate">查看与校准<i data-icon="right"></i></button></div>
+ <div class="estvals"><div>风阻面积 CdA <b id="cdaOut"></b></div><div>滚阻系数 Crr <b id="crrOut"></b></div></div>
+ </div>
+ <section id="draftPanel">
+ <div class="headRow subdiv"><h2><i data-icon="draft"></i>跟风模式</h2><button class="link" id="draftHelp" type="button"><i data-icon="help"></i>模型说明</button></div>
+ <div class="tabs" id="draftChoices" aria-label="选择跟风位置"><button type="button" data-cut="0" aria-pressed="true">单飞</button><button type="button" data-cut="45">双人跟骑</button><button type="button" data-cut="group">单列车队</button><button type="button" data-cut="manual">自定义</button></div>
+ <div id="draftExtra" hidden>
+ <div id="groupOptions"></div>
+ <div class="flex"><label for="cut">正向风阻降低 <b id="cutText"></b></label><button type="button" class="link push" id="pickDraft"></button></div>
+ <input type="range" id="cut" min="0" max="80" value="20" step="1" aria-label="正向风阻降幅百分比">
+ <p id="draftSummary"></p></div>
+ </section>
+ <div class="headRow subdiv"><h2><i data-icon="bolt"></i>功率能力</h2><button type="button" class="link" id="help"><i data-icon="help"></i>参数说明</button></div>
+ <div class="fields" id="powerFields"></div>
+ <label class="recoverSetting"><span>W′ 动态恢复<small>低于 CP 时恢复，参与后续功率分配</small></span><input type="checkbox" role="switch" id="recovery" checked></label>
+ <details id="more"><summary><i data-icon="settings"></i>风况与高级参数<i data-icon="down"></i></summary>
+ <div class="fields" id="extraFields"></div><p>风速为沿路线方向的分量，正值表示逆风，负值表示顺风。限速填 0 表示不限速。</p>
+ </details>
+ </form>
+ <div id="errors" role="alert"></div>
+ <button id="btnRun" class="btn primary mobile">查看配速方案</button>
+</aside>
+<div id="shade"></div>
+<section class="result">
+ <div class="hero">
+  <svg id="terrain" aria-hidden="true" viewBox="0 0 650 260" preserveAspectRatio="xMaxYMid slice"></svg>
+  <div class="routeHead flex"><h1 id="title"></h1><span id="type"></span>
+   <div class="routeTools push flex" role="group" aria-label="赛段操作">
+    <button class="btn primary" id="import" title="选择轨迹范围，自动识别爬坡并拆分赛段"><i data-icon="upload"></i>导入 GPX</button>
+    <button class="btn" id="recrop" hidden><i data-icon="climb"></i>截取路段</button>
+    <button class="btn" id="edit"><i data-icon="edit"></i>编辑分段</button>
+    <input id="fileGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden>
+   </div>
+  </div>
+  <div id="facts"></div>
+  <div class="numbers" id="metrics">
+    <div class="big"><div><span id="rec">预计用时</span><span id="delta"></span></div><strong id="time">—</strong></div>
+    <div><span>恒功率用时</span><strong id="baseTime">—</strong></div>
+    <div><span>平均速度</span><strong id="speed">—</strong></div>
+    <div><span>平均功率</span><strong id="avg">—</strong></div>
+  </div>
+ </div>
+ <button class="mobile btn panel" id="openSettings"><i data-icon="settings"></i><b>骑手设置</b><span id="riderSummary"></span><i data-icon="right"></i></button>
+ <div id="climbRecord" hidden><b>爬坡记录</b><span id="recordText"></span><button class="link" id="undoCheck"><i data-icon="reset"></i>撤销填入</button></div>
+ <div id="alerts" role="status"></div>
+ <section class="panel chartPanel">
+ <div class="headRow"><h2><i data-icon="graph"></i>赛段分析</h2>
+ <div id="tabs" class="tabs"><button data-mode="power" aria-pressed="true">功率</button><button data-mode="w">W′ 余量</button><button data-mode="v">速度</button></div></div>
+ <div id="legend"></div>
+ <div id="plot" tabindex="0" aria-label="赛段分析图，按左右键查看各点数据"><svg id="chart" aria-hidden="true"></svg><div id="cursor" hidden></div><div id="tooltip" hidden></div></div>
+ <div id="recoveryInfo" hidden></div>
+ </section>
+ <section class="panel energy">
+ <div class="headRow"><h2><i data-icon="pie"></i>功率去向<button class="link" id="howPower" aria-label="功率去向计算说明"><i data-icon="help"></i></button></h2><div class="flex"><button id="steady" class="link">定功率对照<i data-icon="right"></i></button><select id="part" aria-label="查看分段功率去向"><option value="-1">全赛段</option></select></div></div>
+ <div id="energyBody"></div>
+ </section>
+ <section class="panel plan">
+ <div class="headRow"><h2><i data-icon="list"></i>逐段配速</h2>
+ <div class="tabs" id="strategy"><button data-id="smart" aria-pressed="true">智能分配</button><button data-id="constant">恒功率</button></div></div>
+ <div class="scroll"><table><thead><tr><th>分段</th><th>距离</th><th>坡度</th><th>目标功率</th><th>用时</th><th>均速</th><th>段末 W′</th></tr></thead><tbody id="segments"></tbody></table></div>
+ <div class="flex note" id="summary"></div>
+ </section>
+ <div class="fine">PaceLab V5 · 短赛段模拟，W′ 恢复量为模型估算。<button class="link" id="method">计算方法</button></div>
+</section>
+</main>
+<dialog id="dialog"><div class="headRow"><h2 id="modalTitle"></h2><button id="close" class="link" aria-label="关闭"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<dialog id="climbDialog" aria-labelledby="climbTitle">
+ <div class="headRow climbTop"><h2 id="climbTitle"><i data-icon="pulse"></i>简易计算检查</h2>
+ <div class="flex"><button class="link" id="resetCheck" type="button"><i data-icon="reset"></i>重置</button><button class="link" id="closeCheck" aria-label="关闭"><i data-icon="close"></i></button></div></div>
+ <p class="climbIntro">选一段坡度均匀、持续踩踏的单人爬坡，用实际用时检查平均功率。</p>
+ <div class="checkGrid">
+ <form id="climbForm" autocomplete="off">
+  <h3>人车与路面</h3>
+  <div class="fields three" id="checkBody"></div>
+  <div class="fields" id="checkSelect"></div>
+  <div id="computed" class="flex"></div>
+  <h3 class="subCheck">爬坡记录</h3>
+  <div class="fields routeFields">
+   <div id="checkDist"></div>
+   <div>
+    <div class="typeSwitch"><button type="button" id="byGrade" aria-pressed="true">均坡</button><button id="byGain" type="button" aria-pressed="false">净高差</button></div>
+    <span class="control"><input id="gradient" aria-label="平均坡度" type="number" min="0.01" max="60" required step="any" value="8"><small id="climbUnit">%</small></span>
+   </div>
+   <div class="spanAll"><div class="headRow">赛段用时<span id="routeContext"></span></div><div id="checkTime"></div></div>
+   <div id="meterPower"></div><div id="checkAlt"></div>
+  </div>
+  <details id="checkEnv"><summary><i data-icon="settings"></i>风况与功率计<span id="windHint"></span><i data-icon="down"></i></summary>
+   <div class="fields">
+    <div id="checkWind"></div><label>风速不确定度<select id="windError"><option value="0.5">微风 ±0.5 m/s</option><option value="1" selected>一般 ±1 m/s</option><option value="2">多变 ±2 m/s</option></select></label>
+   </div>
+   <label class="check"><input id="hubMeter" type="checkbox">使用花鼓功率计（默认曲柄或脚踏）</label>
+   <p>风速正值为逆风，负值为顺风。没有风速数据时可先填 0。</p>
+  </details>
+  <button class="btn primary jump" type="submit">查看检查结果</button>
+ </form>
+ <div><section id="checkResult" aria-live="polite" aria-atomic="true" tabindex="-1"></section>
+ <button class="btn primary" type="button" id="applyCheck">一键填入配速台<i data-icon="right"></i></button>
+ <p class="transferHint">替换当前赛段和人车设置，保留 CP 与 W′。可撤销。</p></div>
+ </div>
+</dialog>
+
+
+<script src="engine.js"></script>
+
+<script>'use strict';
+const E=window.PacingEngine, $=id=>document.getElementById(id);
+const icons={
+ pulse:'M3 18h18M3 12h4l3-8 4 12 3-7 2 3h2',
+ pie:'M10 3A9 9 0 1 0 21 14H10ZM14 2v8h8a9 9 0 0 0-8-8Z',
+ draft:'M2 8h9a3 3 0 1 0-3-3M3 12h16a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3',
+ user:'M20 21v-2a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',close:'M5 5 19 19M5 19 19 5',
+ upload:'M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
+ layers:'m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
+ road:'M7 3 2 21M17 3l5 18M12 3v3m0 4v4m0 4v3',
+ tire:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M7 4l2 3M15 17l2 3M4 17l3-2M17 9l3-2',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01',
+ bolt:'M14 2 3 14h8l-1 8 11-13h-8l1-7Z',reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+ graph:'M2 18 8 9l5 5 8-10m-7 0h7v7',list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
+ settings:'M3 6h9m5 0h4M3 18h3m5 0h10M15 3.5a2.5 2.5 0 1 1-.01 0M8.5 15.5a2.5 2.5 0 1 1-.01 0',
+ edit:'m15 5 4 4M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1Z',
+ length:'M5 10a3 3 0 1 1 .01 0M19 20a3 3 0 1 1 .01 0M5 10v4a4 4 0 0 0 8 0V9a3 3 0 0 1 6 0v5',
+ climb:'M2 19 9 6l3 6 3-5 7 12ZM7 10l2 2 2-2',
+ grade:'M2 20h20V6Zm2-13a2 2 0 1 0 4 0 2 2 0 1 0-4 0M3 13l10-9',
+ flag:'M5 21V4c5-5 9 4 15 0v10c-6 4-10-5-15 0',fast:'M5 5l14 14M7 19h12V7',
+ plus:'M4 12h16M12 4v16'
+};
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
+const ico=k=>'<i>'+icon(k)+'</i>';
+document.querySelectorAll('i[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+function cyclist(i){
+ const [x,y,h,k,elbow,hand]=[[46,12,52,5,'55 23','64 26'],[56,16,65,10,'62 25','72 29'],[59,21,69,16,'60 30','74 31'],[62,23,72,18,'62 31','82 27']][i];
+ return '<svg viewBox="0 -4 100 79" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+
+ '<g stroke-width="'+[3,2.8,3.6,4.5][i]+'"><circle cx="21" cy="55" r="17.2" '+(i===3?'fill="currentColor"':'')+'/><circle cx="79" cy="55" r="17.2"/></g>'+
+ '<path stroke-width="2.5" d="M21 55 36 34 68 32 43 55 21 55M43 55 34 30m-5 0h11m39 25L66 28h-3M43 55l-4 11M43 55l5-10"/>'+
+ '<path stroke-width="2.6" d="'+['M67 28l-5-2','M67 28c12 0 9 9 3 8','M67 28c10 0 9 9 3 8','M64 32l17-3 3-4'][i]+'"/>'+
+ '<path stroke-width="5.4" opacity=".65" d="M34 27 46 44 29 53l4 2"/>'+
+ '<path stroke-width="6" d="M35 27 53 39 38 63l5 2"/><path stroke-width="9.5" d="M34 26Q'+(x-13)+' '+(y-2)+' '+x+' '+y+'"/>'+
+ '<path stroke-width="4.4" d="M'+x+' '+y+'L'+elbow+' '+hand+' M'+x+' '+y+'L'+h+' '+k+'"/><circle cx="'+h+'" cy="'+k+'" r="5" fill="currentColor"/>'+
+ '<path transform="translate('+h+' '+k+')" fill="currentColor" d="M-9 0Q-3-11 6-3L7 0Q3-3-9 0Z"/></svg>';
+}
+// Decorative contour field, independent of the actual route.
+function art(){
+ let paths='',w=650,h=260;
+ for(let i=-36;i<=42;i++){
+  const y=i*8;
+  paths+='<path d="M-10 '+(y+20)+' C145 '+(y-84)+' 205 '+(y+114)+' 303 '+(y+53)+' S370 '+(y-38+22*Math.sin(i/8))+' 448 '+(y-55+24*Math.sin(i/9))+' S551 '+(y+32+23*Math.sin(i/10))+' 680 '+(y-88)+'"/>';
+ }
+ $('terrain').innerHTML='<defs><linearGradient id="ink" x1="0" y1="1" x2="0.85" y2="0"><stop stop-color="#94a3b8" stop-opacity=".06"/><stop offset=".64" stop-color="#b2bec8" stop-opacity=".15"/><stop offset="1" stop-color="#c7cfd4" stop-opacity=".27"/></linearGradient></defs><g fill="none" stroke="url(#ink)" stroke-width="1">'+paths+'</g>'+
+ '<g fill="none" stroke="#ff6530" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M240 107q24 4 50-3l41-14q12-3 20 1l19 8q10 4 18-2l31-26q6-5 16-3l42 10q15 4 22-2l10-9q5-5-3-7l-31-7q-11-3 0-9l39-17q8-4 4-10L503 -8"/><circle cx="240" cy="107" r="9" fill="#ffcaba" opacity=".3"/><circle cx="240" cy="107" r="5" stroke-width="3" fill="#fff"/></g>';
+}
+art();
+const fields={
+ height:['身高','cm',175,100,230],weight:['体重','kg',70,25,230],bike:['车与装备','kg',10,3,100],
+ cp:['临界功率 CP','W',250,20,1000],wprime:['无氧容量 W′','kJ',15,0.1,120],reserve:['终点储备','%',10,0,99],pmax:['功率上限','W',500,10,3000],
+ wind:['风速（逆风为正）','m/s',0,-40,40],v0:['起始速度','km/h',0,0,150],slimit:['模拟限速','km/h',65,0,180],eff:['传动效率','%',97,50,100],rho:['空气密度','kg/m³',1.225,0.3,1.6]
+};
+function group(id,keys){
+ $(id).innerHTML=keys.map(key=>{let [label,unit,val,min,max]=fields[key];return '<label>'+label+'<span class="control"><input type="number" inputmode="'+(min<0?'text':'decimal')+'" step="any" id="'+key+'" min="'+min+'" max="'+max+'" required value="'+val+'"><small>'+unit+'</small></span></label>'}).join('');
+}
+group('bodyFields',['height','weight','bike']);group('powerFields',['cp','wprime','reserve','pmax']);group('extraFields',['wind','v0','slimit','eff','rho']);
+$('positions').innerHTML=E.positions.map((v,i)=>'<button type="button" data-pose="'+i+'" title="'+v[1]+'">'+cyclist(i)+v[0]+'</button>').join('');
+for(let [key,list] of [['surface',E.surfaces],['tire',E.tires]]) $(key).innerHTML=list.map(([name],i)=>'<option value="'+i+'" '+(i===1?'selected':'')+'>'+name+'</option>').join('');
+const examples=[
+ ['前缓后陡',[[2000,2],[1000,9]]],['起伏公路',[[1200,2.5],[850,-2],[1100,4],[950,-3],[900,1]]],['持续爬坡',[[1500,4],[1300,6],[700,3],[1000,8]]],['平路计时',[[5000,0]]],['双坡恢复',[[1500,7],[2000,-7],[1500,8]]]
+];
+let pose=1,custom={},route=[],nameText='',routeKind='示例',warnings=[],last=null,model=null,mode='power',strategy='smart',pending=null,worker=null,stamp=0,workerURL=null;
+const v=id=>$(id).valueAsNumber;
+const time=t=>{const n=Math.round(t*10),h=Math.floor(n/36000),m=Math.floor(n/600)%60,s=(n%600/10).toFixed(1);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+s.padStart(4,'0')};
+const fmt=(n,d=1)=>Number(n.toFixed(d)).toString();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dist=d=>d>=1000?(d/1000).toFixed(2)+' km':fmt(d,1)+' m';
+function estimate(){
+ if(custom.climb)return E.climbResistance({...custom.climb,height:v('height'),weight:v('weight'),road:+$('surface').value});
+ return E.estimate(v('height'),v('weight'),pose,$('surface').value,$('tire').value)
+}
+function setupLabel(){return custom.climb?E.bikes[custom.climb.type][0]+' · '+E.kits[custom.climb.kit][0]:E.positions[pose][0]}
+function currentParams(){
+ let a=estimate();
+ return {recovery:$('recovery').checked,drafts:route.map((s,i)=>draft.enabled&&!draft.omit.has(i)?draftCut():0),mass:v('weight')+v('bike'),cda:custom.cda??a.cda,crr:custom.crr??a.crr,cp:v('cp'),wPrime:v('wprime')*1000,reserve:v('reserve')/100,pmax:v('pmax'),wind:v('wind'),v0:v('v0')/3.6,speedLimit:v('slimit'),eff:v('eff')/100,rho:v('rho'),step:10};
+}
+function refresh(){
+ const p=currentParams();
+ updateDraft(p);
+ $('positions').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',pose===i));
+ $('poseNote').textContent=custom.climb?setupLabel()+' · 切换骑姿或轮胎可恢复常规估算':E.positions[pose][1];
+ const ok=['height','weight','bike'].every(k=>$(k).validity.valid);
+ $('mass').textContent=ok?'人车总重 '+fmt(p.mass)+' kg':'';
+ $('mode').textContent=custom.cda&&custom.crr?'已手动校准':custom.cda?'CdA 手动 · 滚阻自动':custom.crr?'CdA 自动 · 滚阻手动':'自动估算';
+ if(custom.climb&&!custom.cda&&!custom.crr)$('mode').textContent='爬坡配置估算';
+ $('mode').classList.toggle('manual',!!(custom.cda||custom.crr));
+
+ $('cdaOut').innerHTML=ok||custom.cda?fmt(p.cda,4)+' <small>m²</small>':'—';
+ $('crrOut').textContent=fmt(p.crr,6);
+ $('riderSummary').textContent=(custom.climb?E.bikes[custom.climb.type][0]:E.positions[pose][0])+' · '+(draft.enabled?'跟风 '+v('cut')+'%':E.surfaces[$('surface').value][0])+(Number.isFinite(p.cp)?' · '+p.cp+' W':'');
+ return p;
+}
+function fact(key,value){return '<span>'+ico(key)+value+'</span>'}
+let profile=[],lengthM=0,climb=0;
+function describe(){
+ $('climbRecord').hidden=true;
+ const gpx=importedRoutes.get(route);
+ $('recrop').hidden=!gpx?.source;
+ draft.omit.clear();
+ $('part').innerHTML='<option value="-1">全赛段</option>'+route.map((s,i)=>'<option value="'+i+'">第 '+(i+1)+' 段</option>').join('');
+ let x=0,y=0;climb=0;profile=[{x,y}];
+ for(let s of route){
+  for(let c of s.cells||[{dx:s.dist,grade:s.grade}]){x+=c.dx;y+=c.dx*c.grade;climb+=Math.max(0,c.dx*c.grade);profile.push({x,y})}
+ }
+ lengthM=x;
+ $('title').textContent=nameText;$('title').title=nameText;$('type').textContent=routeKind;
+ $('facts').innerHTML=fact('length',(routeKind==='简易检查'?'水平 ':'')+dist(x))+fact('climb','爬升 '+Math.round(climb)+' m')+fact('grade','均坡 '+fmt(y*100/x)+'%')+fact('flag',route.length+' 段')+(gpx?.source?fact('layers','原轨迹 '+(gpx.start/1000).toFixed(3)+'–'+(gpx.end/1000).toFixed(3)+' km'):'');
+}
+function example(i){const e=examples[i];nameText=e[0];routeKind='示例';route=e[1].map(([dist,p])=>({dist,grade:p/100}));warnings=[];describe();queue(0)}
+function status(msg,busy){$('status').textContent=msg;$('status').classList.toggle('busy',busy)}
+function blank(){
+ $('recoveryInfo').hidden=true;$('energyBody').replaceChildren();
+ last=null;model=null;hideTip();for(let id of ['delta','segments','summary','chart','legend'])$(id).replaceChildren();
+ for(let id of ['time','baseTime','avg','speed'])$(id).textContent='—';
+ $('rec').textContent='预计用时';
+}
+function fail(msg){
+ blank();$('alerts').textContent=msg;$('errors').textContent=msg;status('请检查设置',true);
+}
+function queue(delay=220){
+ clearTimeout(pending);if(worker){worker.terminate();worker=null}
+ const id=++stamp,p=refresh();
+ $('errors').textContent='';$('alerts').textContent=warnings.join(' · ');
+ for(let k in fields) if(!$(k).validity.valid){
+  let [label,u,,lo,hi]=fields[k];return fail(label+'请填写 '+lo+' 至 '+hi+' '+u);
+ }
+ status('正在计算…',true);$('metrics').style.opacity=.55;
+ pending=setTimeout(()=>{
+  const done=out=>{
+   if(id!==stamp)return;
+   if(worker){worker.terminate();worker=null}
+   $('metrics').style.opacity=1;
+   if(!out.ok)return fail('没有可行方案，请检查坡度、功率上限和终点储备。');
+   last=out;strategy=out.recommended;show();status('已自动计算',false);
+  };
+  const sync=()=>{if(id!==stamp)return;try{done(E.analyze(route,p))}catch(e){fail('计算失败，请检查参数或缩短赛段。')}};
+  try{
+   workerURL??=URL.createObjectURL(new Blob([E.workerSource],{type:'text/javascript'}));
+   worker=new Worker(workerURL);worker.onmessage=e=>done(e.data);worker.onerror=e=>{e.preventDefault();sync()};worker.postMessage({route,params:p});
+  }catch(e){sync()}
+ },delay);
+}
+function show(){
+ const out=last,best=out[out.recommended].result,c=out.constant,smart=out.recommended==='smart';
+ $('rec').textContent=smart?'智能配速用时':'恒功率用时';
+ $('delta').innerHTML=smart&&c.ok?ico('fast')+'快 '+(c.result.time-best.time).toFixed(1)+' s':'';
+ $('time').textContent=time(best.time);$('metrics').classList.toggle('long',best.time>=3600);
+ $('baseTime').previousElementSibling.textContent=smart?'恒功率用时':'恒定功率';
+ $('baseTime').innerHTML=!c.ok?'—':smart?time(c.result.time):fmt(c.power)+' <small>W</small>';
+ $('speed').innerHTML=best.avgSpeedKmh.toFixed(1)+' <small>km/h</small>';
+ $('avg').previousElementSibling.textContent=smart?'平均功率':'终点余量';
+ $('avg').innerHTML=smart?Math.round(best.segments.reduce((a,s)=>a+s.time*s.power,0)/best.time)+' <small>W</small>':fmt(best.wbalEnd/1000,2)+' <small>kJ</small>';
+ const notes=warnings.slice();
+ if(best.speedLimitHits)notes.push('部分路段已按 '+out.params.speedLimit+' km/h 模拟限速');
+ if(!smart&&route.length>1)notes.push('本次推荐恒功率，智能分配未能进一步缩短用时');
+ $('alerts').textContent=notes.join(' · ');
+ renderTable();draw();
+}
+function renderTable(){
+ if(!last)return;
+ renderEnergy();
+ const r=last[strategy].result;
+ $('strategy').querySelectorAll('button').forEach(b=>{b.disabled=!last[b.dataset.id].ok;b.setAttribute('aria-pressed',b.dataset.id===strategy)});
+ $('segments').innerHTML=r.segments.map((s,i)=>'<tr><td><span class="index">'+String(i+1).padStart(2,0)+'</span></td><td>'+dist(s.dist)+'</td><td>'+fmt(s.grade*100,2)+'%</td><td><div class="barCell"><span class="mini"><i style="width:'+100*s.power/Math.max(1,r.maxPower)+'%"></i></span><b title="'+s.power.toFixed(2)+' W">'+Math.round(s.power)+' W</b></div></td><td>'+time(s.time)+'</td><td>'+(s.dist*3.6/s.time).toFixed(1)+' km/h</td><td>'+(s.wbalEnd/1000).toFixed(2)+' kJ'+(s.recovered>=5?'<small class="recovered">恢复 +'+(s.recovered/1000).toFixed(2)+' kJ</small>':'')+'</td></tr>').join('');
+ const labels=['分段','距离','坡度','目标功率','用时','均速','段末 W′'];
+ for(const row of $('segments').rows)Array.from(row.cells).forEach((cell,i)=>cell.dataset.label=labels[i]);
+ $('summary').innerHTML='<span>总用时 <b>'+time(r.time)+'</b></span><span>终点剩余 <b>'+fmt(100*r.wbalEnd/last.params.wPrime)+'%</b></span><span>途中最低 <b>'+(Math.max(0,r.wbalMin)/1000).toFixed(2)+' kJ</b></span><span>累计恢复 <b class="recovered">'+(last.params.recovery?(r.recovered/1000).toFixed(2)+' kJ':'关闭')+'</b></span><span class="push">峰值功率 <b>'+Math.round(r.maxPower)+' W</b></span>';
+}
+
+
+function draw(){
+ hideTip();if(!last)return;
+ const w=$('plot').clientWidth,h=$('plot').clientHeight;if(w<140)return;
+ const small=w<490,left=small?35:47,right=w-(small?32:44),top=27,bt=h-31;
+ const r=last.smart.ok?last.smart.result:last.constant.result,c=last.constant.ok?last.constant.result:null;
+ const power=mode==='power',energy=mode==='w',unit=power?'W':energy?'kJ':'km/h';
+ const initial=energy?last.params.wPrime/1000:last.params.v0*3.6;
+ const data=q=>q?power?q.segments.map(s=>s.power):[initial,...q.trace.map(t=>energy?t.w/1000:t.v*3.6)]:[];
+ const vals=data(r).concat(data(c));let mn=Infinity,mx=-Infinity;for(const n of vals){mn=Math.min(mn,n);mx=Math.max(mx,n)}
+ const lo=power?Math.max(0,Math.floor((mn-Math.max(20,(mx-mn)*.4))/10)*10):0;
+ const scale=power?5:energy?.5:2.5,step=Math.max(scale,Math.ceil(((mx-lo)*(power?1.18:1.03))/4/scale)*scale),hi=lo+step*4;
+ let low=Infinity,high=-Infinity;for(let p of profile){low=Math.min(low,p.y);high=Math.max(high,p.y)}
+ const diff=Math.max(1,high-low),emin=Math.floor(low),emax=emin+4*Math.ceil((diff*1.12+low-emin)/4);
+ const X=x=>left+x*(right-left)/lengthM,Y=y=>bt-(y-lo)/(hi-lo)*(bt-top),Z=z=>bt-(z-emin)/(emax-emin)*(bt-top);
+ model={X,Y,Z,left,right,r,c,at:-1};
+ let s='<defs><linearGradient id="elev" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#aeb9c8" stop-opacity=".7"/><stop offset="1" stop-color="#dee4eb" stop-opacity=".52"/></linearGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff641d" stop-opacity=".15"/><stop offset="1" stop-color="#ff641d" stop-opacity=".015"/></linearGradient></defs>';
+ const line=(d,color,width=1,dash='',fill='none')=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" fill="'+fill+'" stroke-linejoin="round"/>';
+ const label=(x,y,t,anchor='middle',color='#717b8b',size=11,weight=400)=>'<text x="'+x+'" y="'+y+'" font-family="Segoe UI,Arial,sans-serif" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+t+'</text>';
+ s+=label(left-9,13,unit,'end')+label(right+9,13,'m','start');
+ for(let j=0;j<=4;j++){
+  let y=bt-(bt-top)*j/4;
+  s+=line('M'+left+' '+y+'H'+right,'#e2e6eb',1,j?'3 4':'')+label(left-9,y+4,fmt(lo+step*j,2),'end')+label(right+9,y+4,emin+j*(emax-emin)/4,'start');
+ }
+ const nx=small?3:6;
+ for(let j=0;j<=nx;j++){
+  const d=j*lengthM/nx;
+  s+=label(X(d),h-7,fmt(lengthM>=1000?d/1000:d,2)+(j===nx?(lengthM>=1000?' km':' m'):''));
+ }
+ const area=profile.map((p,i)=>(i?'L':'M')+X(p.x).toFixed(2)+' '+Z(p.y).toFixed(2)).join('');
+ const close='V'+bt+'H'+left+'Z';
+ s+=line(area+close,'none',0,'','url(#elev)')+line(area,'#a1aebf',1.35);
+ let end=0,labels='',prev=-1,pp='';
+ for(let [i,seg] of r.segments.entries()){
+  let a=X(end);end+=seg.dist;let b=X(end),y=Y(seg.power);
+  if(i)s+=line('M'+a+' '+top+'V'+bt,'#a6afba',1,'3 4');
+  if(power){
+   pp+=(i?'V'+y:'M'+a+' '+y)+'H'+b;
+   if(b-a>57){
+    let pos=(a+b)/2,near=c&&Math.abs(Y(c.segments[i].power)-y)<29&&Y(c.segments[i].power)<y;
+    let ty=near&&y+30<bt?y+22:y-11;
+    labels+=label(pos,ty,Math.round(seg.power)+' W','middle','#df430c',small?12:14,650);
+   }
+   if(i)labels+='<circle cx="'+a+'" cy="'+y+'" r="4.5" fill="#ff511c" stroke="white" stroke-width="2"/>';
+  }
+ }
+ const path=q=>{let d='M'+left+' '+Y(initial);for(let t of q.trace)d+='L'+X(t.d).toFixed(2)+' '+Y(energy?t.w/1000:t.v*3.6).toFixed(2);return d};
+ if(power)s+=line(pp+close,'none',0,'','url(#fade)');
+ if(c&&last.smart.ok)s+=line(power?'M'+left+' '+Y(c.segments[0].power)+'H'+right:path(c),'#77869c',1.8,'6 5');
+ if(energy)s+=line('M'+left+' '+Y(r.reserveAbs/1000)+'H'+right,'#d14554',1.4,'3 4');
+ s+=line(power?pp:path(r),'#fa541c',2.9)+labels;
+ if(energy&&r.recovered>0){
+  let d='',px=left,py=Y(initial),prev=last.params.wPrime;
+  for(const t of r.trace){
+   const x=X(t.d).toFixed(2),y=Y(t.w/1000).toFixed(2);
+   if(t.w>prev)d+='M'+px+' '+py+'L'+x+' '+y;
+   px=x;py=y;prev=t.w;
+  }
+  s+=line(d,'#07986c',3.2);
+ }
+ const info=$('recoveryInfo'),off=last.smart.withoutRecovery;
+ info.hidden=!energy&&r.recovered<5;
+ const saved=off?off.time-r.time:0;
+ info.innerHTML=(!last.params.recovery?'动态恢复已关闭':r.recovered<5?'这条配速方案没有明显的 W′ 恢复':('<b>W′ 恢复 '+(r.recovered/1000).toFixed(2)+' kJ</b>'+(saved>=.05?' · 比关闭恢复的智能配速快 '+saved.toFixed(1)+' 秒':'')))+' · 途中最低 '+(Math.max(0,r.wbalMin)/1000).toFixed(2)+' kJ'+(r.wbalMin<last.params.wPrime*.05?'，余量较低，请留意实际体感。':'');
+ $('chart').setAttribute('viewBox','0 0 '+w+' '+h);$('chart').innerHTML=s;
+ $('legend').innerHTML='<span><em></em>'+(last.smart.ok?'智能分配':'恒功率')+'</span>'+(c&&last.smart.ok?'<span><em class="dash"></em>恒功率'+(power?' '+Math.round(c.segments[0].power)+' W':'')+'</span>':'')+'<span><em class="area"></em>相对高程</span>'+(energy?(r.recovered>=5?'<span><em style="background:#07986c"></em>恢复</span>':'')+'<span><em class="dash" style="border-color:#d14554"></em>终点储备</span>':'');
+}
+function hideTip(){
+ $('cursor').hidden=$('tooltip').hidden=true;
+ $('segments').querySelector('.focus')?.classList.remove('focus');
+}
+function inspect(d){
+ if(!model)return;
+ const {X,left,right,r,c}=model;
+ let a=0,b=r.trace.length-1;
+ while(a<b){const j=(a+b)>>1;if(r.trace[j].d<d)a=j+1;else b=j}
+ let t=r.trace[a];model.at=a;
+ const tip=$('tooltip'),index=t.seg;
+ const row=$('segments').children[index];hideTip();row?.classList.add('focus');
+ let x=X(t.d);$('cursor').hidden=tip.hidden=false;$('cursor').style.left=x+'px';
+ tip.innerHTML='<b>'+dist(t.d)+' · 第 '+(index+1)+' 段</b><br>'+time(t.t)+' · '+Math.round(t.p)+' W<br>速度 '+(t.v*3.6).toFixed(1)+' km/h<br>剩余 W′ '+(t.w/1000).toFixed(2)+' kJ'+(t.w>r.segments[index].wbalStart+5?'<br>本段已恢复 '+((t.w-r.segments[index].wbalStart)/1000).toFixed(2)+' kJ':'')+(c&&last.smart.ok?'<br>恒功率用时 '+time(c.trace[a].t):'');
+ tip.style.left=Math.max(0,x+tip.offsetWidth+16>right?x-12-tip.offsetWidth:x+12)+'px';
+}
+$('plot').onpointermove=e=>{if(model)inspect(lengthM*(e.clientX-$('plot').getBoundingClientRect().left-model.left)/(model.right-model.left))};
+$('plot').onpointerdown=$('plot').onpointermove;
+$('plot').onpointerleave=hideTip;$('plot').onblur=hideTip;
+$('plot').onkeydown=e=>{if(!model||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const q=model.r.trace;inspect(q[Math.max(0,Math.min(q.length-1,model.at+(e.key==='ArrowLeft'?-1:1)))].d)};
+new ResizeObserver(draw).observe($('plot'));
+$('tabs').onclick=e=>{if(!e.target.dataset.mode)return;mode=e.target.dataset.mode;for(let b of $('tabs').children)b.setAttribute('aria-pressed',b===e.target);draw()};
+$('strategy').onclick=e=>{if(e.target.dataset.id&&last){strategy=e.target.dataset.id;renderTable()}};
+
+
+const draft={enabled:false,omit:new Set()};
+function options(n,value,unit,start=1){
+ return Array.from({length:n-start+1},(_,i)=>'<option value="'+(i+start)+'" '+(value===i+start?'selected':'')+'>'+(i+start)+unit+'</option>').join('');
+}
+$('groupOptions').innerHTML='<div class="fields"><label>队伍人数<select id="riders">'+options(8,4,' 人',2)+'</select></label><label>我的位置<select id="position">'+options(4,3,' 位')+'</select></label></div><label class="check"><input type="checkbox" id="rotate">等时轮换领骑</label><div id="train"></div>';
+$('riders').oninput=()=>{$('position').innerHTML=options(+$('riders').value,Math.min(+$('position').value,+$('riders').value),' 位')};
+function draftCut(){
+ if(draft.preset==='group')return E.reduction(+$('riders').value,+$('position').value,$('rotate').checked);
+ return v('cut')/100;
+}
+function updateDraft(p){
+ const xs=p.drafts,active=xs.filter(x=>x>0).length;
+ $('draftExtra').hidden=!draft.enabled;
+ const group=draft.preset==='group',cut=draftCut();
+ $('groupOptions').hidden=!group;$('cut').hidden=group;
+ $('position').disabled=$('rotate').checked;
+ if(group){
+  $('train').innerHTML=Array.from({length:+$('riders').value},(_,i)=>'<span class="'+($('rotate').checked||+$('position').value===i+1?'me':'')+'">'+cyclist(pose)+'</span>').join('');
+  $('cut').value=Math.round(cut*100);
+ }
+ $('cutText').textContent=fmt(cut*100)+'%';
+ $('pickDraft').textContent='分段设置 '+(xs.length-draft.omit.size)+' / '+xs.length+' ›';
+ $('draftSummary').textContent=active?'跟风段等效 CdA '+fmt(p.cda*(1-cut),4)+' m² · 仅减小迎面风阻':'当前各段均按单飞计算';
+ for(const b of $('draftChoices').children)b.setAttribute('aria-pressed',draft.enabled?b.dataset.cut===draft.preset:+b.dataset.cut===0);
+}
+$('draftChoices').onclick=e=>{
+ if(!e.target.dataset.cut)return;
+ draft.preset=e.target.dataset.cut;draft.enabled=draft.preset!=='0';
+ if(draft.preset==='45')$('cut').value=45;
+ if(!draft.enabled)draft.omit.clear();
+ queue(0);
+};
+$('draftHelp').onclick=()=>modal('跟风模式','<p>双人跟骑默认在第二位，迎面空气阻力降低 45%。单列车队可选 2 至 8 人，第 1 位领骑。等时轮换按各位置减阻率平均。自定义允许直接指定减阻率。</p><p>实际收益随轮距、横风、阵形和姿态而变。假设车队与你同速，不模拟追车或掉队。减阻比例仅作用于迎面空气阻力。</p><p>可在分段设置中取消跟风，例如最后爬坡单飞。切换或编辑路线后，跟风选择会重新覆盖全程。刷新页面默认单飞。</p>');
+$('pickDraft').onclick=()=>{
+ modal('选择跟风路段','<p>勾选时使用当前减阻比例，其余段按单飞计算。</p><div id="legChecks">'+route.map((s,i)=>'<label class="check"><input type="checkbox" '+(!draft.omit.has(i)?'checked':'')+'>第 '+(i+1)+' 段 <small>'+dist(s.dist)+'　'+fmt(s.grade*100,2)+'%</small></label>').join('')+'</div><div class="foot"><button class="btn" id="every">全选</button><button id="useLegs" class="btn primary">应用</button></div>');
+ const list=Array.from($('legChecks').querySelectorAll('input'));
+ $('every').onclick=()=>list.forEach(b=>b.checked=true);
+ $('useLegs').onclick=()=>{
+  draft.omit.clear();list.forEach((b,i)=>{if(!b.checked)draft.omit.add(i)});
+  if(draft.omit.size===route.length){draft.enabled=false;draft.omit.clear()}
+  dlg.close();queue(0);
+ };
+};
+$('part').onchange=renderEnergy;
+$('howPower').onclick=()=>modal('功率去向怎么算',`
+ <p>以所选区间的曲柄做功为 100%，每项做功除以区间用时得到平均瓦数。逐段配速表中的策略切换也会更新这里。</p>
+ <h3>重力与动能</h3><p>重力项使用净高差，动能项使用进出速度的平方差。负数代表下坡、减速或强顺风提供的能量，此时正项合计可超过 100%。没有踩踏时仅显示瓦数。</p>
+ <h3>损耗</h3><p>其他损耗包含轮胎滚阻、传动损失和触发模拟限速时的制动耗散。跟风减少的风阻功率按相同速度计算，不等同于实际少踩的功率。</p>`);
+function renderEnergy(){
+ if(!last)return;
+ const i=+$('part').value,plan=last[strategy].result,b=plan.budget;
+ const a=i<0?b.total:b.parts[i];if(!a)return;
+ const w=j=>fmt(j/a.time,1)+' W',percent=j=>a.input>.0001?(100*j/a.input).toFixed(1)+'%':'—';
+ const losses=a.rolling+a.drive+a.brake;
+ const terms=[['克服重力','重力助力',a.gravity,'#fa581f'],['空气阻力','顺风助力',a.air,'#387ed9'],['其他损耗','其他损耗',losses,'#169887'],['动能增加','动能释放',a.kinetic,'#8a7ab9']];
+ const total=terms.reduce((n,x)=>n+Math.abs(x[2]),0);
+ const signed=terms.some(x=>x[2]<-.001);
+ const type=strategy==='smart'?'智能分配':'恒功率';
+ const isDraft=i<0?last.params.drafts.some(x=>x>0):last.params.drafts[i]>0;
+ const gain=isDraft?'<span class="saving">'+ico('draft')+'同速风阻减少 '+w(a.saved)+'</span>':'';
+ const header='<div class="energyMeta flex"><span>'+type+' · 平均输出 <b>'+w(a.input)+'</b> · 做功 '+fmt(a.input/1000,2)+' kJ</span>'+gain+'</div>';
+ const bar=signed?'':'<div class="budgetBar">'+terms.map(x=>'<span style="background:'+x[3]+';flex:'+Math.max(0,x[2])+'"></span>').join('')+'</div>';
+ const blocks='<div class="splits">'+terms.map(([pos,neg,j,c])=>{if(Math.abs(j)<.001)j=0;return '<div><span><i style="background:'+c+'"></i>'+(j<0?neg:pos)+'</span><div><b>'+percent(j)+'</b><small>'+w(j)+'</small></div></div>'}).join('')+'</div>';
+ const breakdown=[['滚动阻力',a.rolling],['传动损失',a.drive],['制动耗散',a.brake]].map(([n,j])=>'<span>'+n+' <b>'+w(j)+'</b> · '+percent(j)+'</span>').join('');
+ $('energyBody').innerHTML=header+bar+blocks+'<div class="lossLine">'+breakdown+'</div>'+(signed?'<p class="tinyNote">负值为额外助力。正项可超过骑手输出，正负相加为净输出。</p>':'')+(a.input<.0001?'<p class="tinyNote">此段没有踩踏输出，无法计算占比。</p>':'');
+}
+
+function numeric(key,label,val,unit,min,max){
+ return '<label>'+label+'<span class="control"><input type="number" data-key="'+key+'" value="'+val+'" required min="'+min+'" max="'+max+'" step="any"><small>'+unit+'</small></span></label>';
+}
+function nums(scope){return Object.fromEntries(Array.from(scope.querySelectorAll('[data-key]'),e=>[e.dataset.key,e.valueAsNumber]))}
+$('extraFields').insertAdjacentHTML('beforeend','<label>按平均海拔换算<span class="control"><input id="elevation" type="number" step="any" min="-500" max="9000" placeholder="可选"><small>m</small></span></label>');
+$('elevation').oninput=()=>{if($('elevation').validity.valid)$('rho').value=fmt(E.density(v('elevation')||0),5)};
+$('rho').oninput=()=>{$('elevation').value=''};
+$('steady').onclick=()=>{
+ const p=last?.params||E.defaultParams(),base=last?.[last.recommended]?.result.budget.total;
+ const initial=[fmt(base?base.input/base.time:250,2),fmt(p.mass,2),fmt(lengthM/1000,5),fmt(profile.at(-1).y*100/lengthM,4),Math.round(-8434.6*Math.log(p.rho/1.225)),fmt(p.wind*3.6,2),p.cda,p.crr,fmt(p.eff*100,2)];
+ modal('定功率对照','<div class="flex benchbar"><button class="link" id="useMain">读取当前赛段</button><button class="link" id="useTest">30.634 km 爬坡示例</button></div><form id="bench"></form><div id="comparison"></div><p>固定功率、全程均坡、沿路距离，按稳态速度估算。传动损耗按比例摊入重力、空气和滚阻三项。这里不计算起步、W′、制动或变坡，独立于主页面。</p>');
+ dlg.classList.add('benchDialog');
+ dlg.addEventListener('close',()=>dlg.classList.remove('benchDialog'),{once:true});
+ function create(values,n,pos,rotate){
+  $('bench').innerHTML='<div class="fields benchFields">'+[
+   ['power','骑行功率','W',1,3000],['mass','人车总重','kg',20,340],['distance','沿路距离','km',.001,600],
+   ['grade','平均坡度','%',-60,60],['alt','平均海拔','m',-500,9000],['wind','风速（逆正）','km/h',-100,100],
+   ['cda','CdA','m²',.05,1.5],['crr','滚阻 Crr','',.0001,.08],['eff','传动效率','%',50,100]
+  ].map(([key,l,u,min,max],i)=>numeric(key,l,values[i],u,min,max)).join('')+'<label>对照队伍<select id="bn">'+options(8,n,' 人',2)+'</select></label><label>跟风位置<select id="bp">'+options(n,pos,' 位')+'</select></label><label class="check"><input id="br" type="checkbox" '+(rotate?'checked':'')+'>轮换领骑</label></div>';
+  $('bn').oninput=()=>{$('bp').innerHTML=options(+$('bn').value,Math.min(+$('bp').value,+$('bn').value),' 位')};
+  compare();
+ }
+ function compare(){
+  $('bp').disabled=$('br').checked;
+  if(!$('bench').checkValidity()){$('comparison').textContent='请检查输入范围';return}
+  const a=nums($('bench'));a.eff/=100;a.distance*=1000;a.grade/=100;a.wind/=3.6;
+  const solo=E.steady({...a,n:1,pos:1}),team=E.steady({...a,n:+$('bn').value,pos:+$('bp').value,rotate:$('br').checked});
+  const summary=(r,label)=>'<div><span>'+label+' · '+(3.6*r.v).toFixed(1)+' km/h</span><strong>'+time(r.time)+'</strong>'+[['重力',r.gravity],['空气',r.air],['滚动',r.rolling]].map(([s,w])=>'<div class="flex">'+s+'<b class="push">'+Math.round(w)+' W</b><span>'+Math.round(100*w/r.total)+'%</span></div>').join('')+'</div>';
+  const mean=team.riders.reduce((s,t)=>s+t,0)/team.riders.length;
+  const spread=(Math.max(...team.riders)-Math.min(...team.riders))*100/mean;
+  $('comparison').innerHTML='<div class="benchCards">'+summary(solo,'单飞')+summary(team,'车队')+'</div><p>跟风节省 '+time(Math.max(0,solo.time-team.time))+' · 集团人均 '+Math.round(mean)+' W · 首尾功率差约 '+Math.round(spread)+'%</p><div class="lineup">'+team.riders.map((w,i)=>'<span class="'+($('br').checked||i+1===+$('bp').value?'me':'')+'">'+cyclist(1)+'<b>'+Math.round(w)+' W</b></span>').join('')+'</div><div class="tinyNote">右侧领骑，按相同人车配置估算。橙色为你所在的位置。</div>';
+ }
+ $('bench').oninput=compare;$('bench').onsubmit=e=>e.preventDefault();
+ $('useTest').onclick=()=>create([251,73,30.634,4.9,1240,0,.4,.005,96.5],2,2,false);
+ $('useMain').onclick=()=>{
+   const group=draft.enabled&&draft.preset==='group';
+   const values=initial.slice();values[2]=fmt(route.reduce((x,s)=>x+(s.cells||[{dx:s.dist,grade:s.grade}]).reduce((a,c)=>a+c.dx*Math.hypot(1,c.grade),0),0)/1000,5);
+   create(values,group?+$('riders').value:2,group?+$('position').value:2,group&&$('rotate').checked);
+ };
+ $('useMain').click();
+};
+
+
+// The check form is independent until an explicit transfer.
+(function(){
+ const dlg=$('climbDialog'),form=$('climbForm'),result=$('checkResult');
+ let isGain=false,example=true;
+ const field=(key,label,val,unit,min,max)=>numeric(key,label,val,unit,min,max)
+   .replace('data-key=', 'id="qc_'+key+'" data-key=');
+ function dropdown(id,label,items,current){
+  return '<label>'+label+'<select id="qc_'+id+'">'+items.map(([n],i)=>'<option value="'+i+'" '+(current===i?'selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+ }
+ $('checkBody').innerHTML=field('height','身高',175,'cm',100,230)+field('weight','体重',66,'kg',25,230)+field('bike','车与装备',8,'kg',3,100);
+ $('checkSelect').innerHTML=dropdown('type','车型',E.bikes,0)+dropdown('kit','装备水平',E.kits,1)+dropdown('road','路面',E.surfaces,1);
+ $('checkDist').innerHTML=field('km','沿路距离',5,'km',.01,500);
+ $('checkTime').innerHTML=field('h','',0,'时',0,23)+field('m','',20,'分',0,59)+field('s','',0,'秒',0,59.99);
+ for(let [key,l] of [['h','小时'],['m','分钟'],['s','秒']]){
+  $('qc_'+key).setAttribute('aria-label',l);
+  if(key!=='s')$('qc_'+key).step='1';
+ }
+ $('meterPower').innerHTML=field('power','码表平均功率',285,'W',1,3000);
+ $('checkAlt').innerHTML=field('alt','平均海拔',0,'m',-500,9000);
+ $('checkWind').innerHTML=field('wind','沿线风速',0,'m/s',-20,20);
+ const signed=(n,d=1)=>(n>0?'+':'')+fmt(n,d);
+ function input(){
+  const p=nums(form);
+  for(const k of ['type','kit','road'])p[k]=+$('qc_'+k).value;
+  p.distance=1000*p.km;p.seconds=3600*p.h+60*p.m+p.s;
+  p.hub=$('hubMeter').checked;p.windRange=+$('windError').value;
+  if(isGain)p.gain=v('gradient');else p.grade=v('gradient')/100;
+  return p;
+ }
+ function changeSlope(gain,reset=false){
+  if(gain===isGain&&!reset)return;
+  const e=$('gradient'),d=v('qc_km')*1000,old=v('gradient');
+  let val=reset?8:gain?d*old/Math.hypot(100,old):100*old/Math.sqrt(d*d-old*old);
+  isGain=gain;
+  $('byGrade').setAttribute('aria-pressed',!gain);$('byGain').setAttribute('aria-pressed',gain);
+  $('climbUnit').textContent=gain?'m':'%';e.max=gain?10000:60;
+  e.setAttribute('aria-label',gain?'起终点净高差':'平均坡度');
+  e.value=Number.isFinite(val)?fmt(val,4):'';
+  render();
+ }
+ $('byGrade').onclick=()=>changeSlope(false);$('byGain').onclick=()=>changeSlope(true);
+ $('resetCheck').onclick=()=>{
+  form.reset();$('checkEnv').open=false;example=true;changeSlope(false,true);dlg.scrollTop=0;
+ };
+ const transferKeys=['height','weight','bike','wind','elevation','rho','eff','surface','tire','cut','v0'];
+ let previous=null;
+ $('applyCheck').onclick=()=>{
+  if(!form.reportValidity())return;
+  const p=input();let r;
+  try{r=E.checkClimb(p)}catch(e){return incomplete(e.message)}
+  if($('climbRecord').hidden||!previous){
+   previous={route,nameText,routeKind,warnings,pose,custom,draft:{...draft,omit:new Set(draft.omit)},
+    values:transferKeys.map(key=>$(key).value),part:$('part').value};
+  }
+  for(let k of ['height','weight','bike','wind'])$(k).value=p[k];
+  $('surface').value=p.road;
+  $('tire').value=p.type===3?3:p.type===2||p.type===4?2:p.kit>=2?0:1;
+  pose=p.type===1?3:p.type>=3||p.kit===0?0:p.kit>=2?2:1;
+  custom={climb:{type:p.type,kit:p.kit}};
+  $('elevation').value=p.alt;$('rho').value=E.density(p.alt);$('eff').value=p.hub?100:97;
+  $('v0').value=0;
+  draft.enabled=false;draft.preset='0';
+  route=[{dist:Math.sqrt(p.distance*p.distance-r.gain*r.gain),grade:r.grade}];
+  routeKind='简易检查';nameText='爬坡 · '+fmt(p.km,3)+' km';warnings=[];
+  describe();
+  $('recordText').textContent='沿路 '+fmt(p.km,3)+' km · '+time(p.seconds)+' · 平均 '+fmt(p.power)+' W';
+  $('climbRecord').hidden=false;
+  dlg.close();changed(0);window.scrollTo(0,0);
+ };
+ $('undoCheck').onclick=()=>{
+  if(!previous)return;
+  ({route,nameText,routeKind,warnings,pose,custom}=previous);
+  transferKeys.forEach((key,i)=>$(key).value=previous.values[i]);
+  describe();$('part').value=previous.part;
+  Object.assign(draft,previous.draft);previous=null;changed(0);
+ };
+ function incomplete(msg){
+  result.innerHTML='<div class="checkEmpty">'+ico('climb')+'<b>请检查输入</b><span>'+esc(msg)+'</span></div>';
+ }
+ function render(){
+  $('applyCheck').disabled=true;
+  const p=input(),resist=E.climbResistance(p);
+  $('windHint').textContent=(p.wind===0?'无风':p.wind>0?'逆风 '+fmt(p.wind)+' m/s':p.wind<0?'顺风 '+fmt(-p.wind)+' m/s':'')+' · '+(p.hub?'花鼓':'曲柄 / 脚踏');
+  $('computed').innerHTML=['height','weight','bike'].every(k=>$('qc_'+k).validity.valid)?'<span>总重 <b>'+fmt(p.weight+p.bike)+' kg</b></span><span>CdA 估值 <b>'+fmt(resist.cda,3)+'</b></span><span>滚阻 <b>'+fmt(resist.crr,5)+'</b></span>':'请补全人车参数';
+  $('routeContext').textContent='';
+  const bad=form.querySelector('input:invalid');
+  if(bad){
+    const name=bad.getAttribute('aria-label')||bad.closest('label')?.firstChild.textContent||'数值';
+    return incomplete(name+'请填 '+bad.min+' 至 '+bad.max+(bad.step==='1'?' 的整数':' 的数值')+'。');
+  }
+  if(p.seconds<=0)return incomplete('赛段用时必须大于 0 秒。');
+  let r;
+  try{r=E.checkClimb(p)}catch(err){return incomplete(err.message)}
+  $('applyCheck').disabled=false;
+  $('routeContext').textContent=(isGain?'均坡 '+fmt(r.grade*100,2)+'%':'净高差 '+fmt(r.gain,1)+' m')+' · '+fmt(r.speed*3.6)+' km/h';
+  const range=r.status==='within', label=range?'读数在估算范围内':r.status==='low'?'读数低于估算范围':'读数高于估算范围';
+  const colors=['#fa581f','#387ed9','#169887','#8a7ab9'];
+  const items=[['克服重力',r.gravity],[r.air<0?'顺风助力':'空气阻力',r.air],['轮胎滚阻',r.rolling],['传动损耗',r.drive]];
+  const spread=Math.max(r.high-r.total,r.total-r.low,1),span=Math.max(spread,Math.abs(r.delta))*1.28;
+  const pos=x=>50+(x-r.total)*50/span;
+  const low=pos(r.low), high=pos(r.high);
+  const warning=[];
+  if(!range)warning.push('先核对总重、净高差和风况，再用另一段稳定爬坡复查。');
+  if(Math.abs(r.airPct)>20)warning.push('风影响较大，建议改选更陡、风更小的坡。');
+  if(p.seconds<180||r.gain<30)warning.push('爬坡较短，起步和高程误差会放大。');
+  if(!warning.length)warning.push('当前差值可能来自风况和阻力估算，单段数据无法判定功率计精度。');
+  const minus=Math.round(r.total-r.low),plus=Math.round(r.high-r.total);
+  const windBand=signed(r.windLow)+' 至 '+signed(r.windHigh)+' W';
+  result.innerHTML=`
+   <div class="verdict">
+    <div class="headRow"><span>估算平均功率${example?' · 示例':''}</span><span class="verdictTag ${range?'':'outside'}">${label}</span></div>
+    <div class="qcNum">${r.total.toFixed(1)} <small>W</small></div>
+    <div class="compareLine"><span>码表 ${fmt(p.power)} W</span><b>${Math.abs(r.delta)<.05?'与估算一致':(r.delta>0?'高出 ':'低于估算 ')+fmt(Math.abs(r.delta))+' W（'+signed(r.deltaPct)+'%）'}</b></div>
+    <div class="qcAxis" aria-hidden="true"><div style="left:${low}%;width:${high-low}%"></div><i></i><b style="left:${pos(p.power)}%"></b></div>
+    <div class="headRow qcLabels"><span>估算范围 ${fmt(r.low)}–${fmt(r.high)} W</span><span>−${minus} / +${plus} W</span></div>
+   </div>
+   <div class="quickBreak">
+    <div class="headRow"><h3>功率去向</h3><span>${r.air<0?'顺风助力':'风阻占比'} <b>${fmt(Math.abs(r.airPct))}%</b></span></div>
+    ${r.air>=0?'<div class="budgetBar">'+items.map((item,i)=>'<span style="background:'+colors[i]+';flex:'+item[1]+'"></span>').join('')+'</div>':''}
+    ${items.map(([name,j],i)=>'<div class="quickRow"><i style="background:'+colors[i]+'"></i>'+name+'<b>'+j.toFixed(1)+' W</b><span>'+(j/r.total*100).toFixed(1)+'%</span></div>').join('')}
+   </div>
+   <div class="windCall">风速相差 ±${p.windRange} m/s，功率约变动 <b style="white-space:nowrap">${windBand}</b>。</div>
+   <p class="qcAdvice">${warning.join('')}</p>
+   <details id="qcWhy"><summary>估算范围怎么算？${ico('down')}</summary>
+   <p>按单人匀速上坡计算，假设首尾速度接近，无停车、跟风或刹车。输入净高差时请用终点减起点。功率差为码表读数减去估算值。</p>
+   <p>将风速 ±${p.windRange} m/s、总重 ±1 kg、净高差 ±${fmt(r.dh)} m、CdA ±15%、滚阻 ±25% ${p.hub?'':'和传动效率 97% ±1 个百分点'}组合成阻力较低和较高两种情景。花鼓模式不计传动损耗。</p>
+   <p>车型和装备档位近似代表骑姿、衣着和轮胎。范围仅用于初筛，不能替代功率计标定，也没有用实测功率反推参数。</p></details>`;
+ }
+ form.oninput=()=>{example=false;render()};
+ form.onsubmit=e=>{e.preventDefault();render();result.focus({preventScroll:true});result.scrollIntoView({block:'start',behavior:'smooth'})};
+ $('openCheck').onclick=()=>{render();dlg.showModal();dlg.scrollTop=0};
+ $('closeCheck').onclick=()=>dlg.close();
+})();
+
+const importedRoutes=new WeakMap();
+function setRoute(segments,name,source,notes,original){
+ route=segments;nameText=name;routeKind=source;warnings=notes;
+ if(original)importedRoutes.set(route,original);
+ describe();queue(0);
+}
+$('edit').onclick=()=>{
+ const original=importedRoutes.get(route);
+ const line=s=>({d:String(+s.dist.toFixed(4)),g:String(+(s.grade*100).toFixed(5)),original:s});
+ let drafts={current:{name:nameText,items:route.map(line)},new:{name:'我的赛段',items:[{d:'',g:''}]}};
+ let key='current';
+ modal('编辑分段',`
+ <div class="tabs" id="routeTabs"><button data-tab="current">当前分段</button><button data-tab="new">手动新建</button></div>
+ <form id="routeForm">
+  <label>赛段名称<span class="control"><input id="routeName" maxlength="96" required></span></label>
+  <div id="routePreview"></div>
+  <div id="editRows"></div>
+  <div class="flex"><button class="link" type="button" id="add">${ico('plus')}添加一段</button>
+  <button class="link push" type="button" id="autoSplit" hidden>${ico('reset')}恢复自动分段</button></div>
+  <p id="editTip"></p><p id="editError" role="alert"></p>
+  <div class="foot"><button type="button" class="btn" id="cancel">取消</button><button type="submit" class="btn primary">应用并计算</button></div>
+ </form>`);
+ dlg.classList.add('routeDialog');dlg.addEventListener('close',()=>dlg.classList.remove('routeDialog'),{once:true});
+ const list=()=>drafts[key].items;
+ function segment(item){
+  const {d,g,original:o}=item;
+  if(d===''||g===''||+d<1||+d>500000||Math.abs(+g)>100)return null;
+  if(o&&line(o).d===d&&line(o).g===g)return o;
+  return {dist:+d,grade:g/100};
+ }
+ function preview(){
+  const segs=list().map(segment),ready=segs.every(Boolean);
+  $('editError').textContent='';
+  if(!ready){$('routePreview').innerHTML='<p>输入各段的水平距离和坡度，预览赛段起伏。</p>';return}
+  let x=0,y=0,up=0,lo=0,hi=0,pts=[[0,0]],cuts=[];
+  for(let s of segs){
+   for(let c of s.cells||[{dx:s.dist,grade:s.grade}]){
+    x+=c.dx;y+=c.dx*c.grade;up+=Math.max(0,c.dx*c.grade);lo=Math.min(y,lo);hi=Math.max(y,hi);pts.push([x,y]);
+   }
+   cuts.push(x);
+  }
+  const X=d=>(d/x*500).toFixed(2),Y=a=>(57-(a-lo)/Math.max(hi-lo,.01)*52).toFixed(2);
+  const path=pts.map(([d,h],i)=>(i?'L':'M')+X(d)+' '+Y(h)).join('');
+  $('routePreview').innerHTML='<div class="flex"><b>'+segs.length+' 段</b><span>'+dist(x)+'</span><span>爬升 '+fmt(up)+' m</span><span>均坡 '+fmt(y/x*100,2)+'%</span></div><svg viewBox="0 0 500 65" preserveAspectRatio="none" aria-label="分段高程预览"><path d="'+path+'V65H0Z" fill="#ffede5"/>'+cuts.slice(0,-1).map(d=>'<path d="M'+X(d)+' 0v65" stroke="#a6aeb6" stroke-dasharray="3 3"/>').join('')+'<path d="'+path+'" stroke="#fa541c" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/></svg>';
+ }
+ function rows(){
+  let items=list();
+  $('editRows').innerHTML='<div class="editRow"><span>#</span><span>水平距离</span><span>平均坡度</span><span>操作</span></div>'+items.map((s,i)=>'<div class="editRow"><span>'+(i+1)+'</span>'+[['d','m',1,500000],['g','%',-100,100]].map(([k,u,min,max])=>'<span class="control"><input aria-label="第'+(i+1)+'段'+(k==='d'?'距离':'坡度')+'" type="number" step="any" required min="'+min+'" max="'+max+'" data-i="'+i+'" data-k="'+k+'" value="'+esc(s[k])+'"><small>'+u+'</small></span>').join('')+'<div class="rowActions"><button type="button" class="link" data-split="'+i+'" title="拆成两段">拆分</button><button type="button" class="link" data-del="'+i+'" aria-label="删除第'+(i+1)+'段" '+(items.length===1?'disabled':'')+'>'+ico('close')+'</button></div></div>').join('');
+  preview();
+ }
+ function tab(k){
+  key=k;
+  for(let b of $('routeTabs').children)b.setAttribute('aria-pressed',b.dataset.tab===k);
+  $('routeName').value=drafts[key].name;
+  $('autoSplit').hidden=!original||key!=='current';
+  $('editTip').textContent='下坡填负数。'+(original&&key==='current'?'保留 GPX 高程。改过距离或坡度的段按均坡计算。':'手填和导入的分段使用同一套配速计算。');
+  rows();
+ }
+ $('routeTabs').onclick=e=>{if(e.target.dataset.tab)tab(e.target.dataset.tab)};
+ $('routeName').oninput=e=>{drafts[key].name=e.target.value};
+ $('editRows').oninput=e=>{const {i,k}=e.target.dataset;list()[i][k]=e.target.value;preview()};
+ $('editRows').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del!==undefined){list().splice(+b.dataset.del,1);rows();return}
+  const i=+b.dataset.split,s=segment(list()[i]);
+  if(!s||s.dist<2){$('editError').textContent='请先填好这一段的坡度和距离，拆分至少需要 2 m。';return}
+  let halves=[{dist:s.dist/2,grade:s.grade},{dist:s.dist/2,grade:s.grade}];
+  if(s.cells?.length>1){
+   const mid=Math.floor(s.cells.length/2);
+   halves=[s.cells.slice(0,mid),s.cells.slice(mid)].map(cells=>{
+    let dist=cells.reduce((a,c)=>a+c.dx,0);
+    return {dist,grade:cells.reduce((a,c)=>a+c.dx*c.grade,0)/dist,cells};
+   });
+  }
+  list().splice(i,1,...halves.map(line));rows();
+ };
+ $('add').onclick=()=>{list().push({d:'',g:''});rows();$('editRows').lastElementChild.querySelector('input').focus()};
+ $('autoSplit').onclick=()=>{drafts.current.items=original.route.map(line);rows()};
+ $('cancel').onclick=()=>dlg.close();
+ $('routeForm').onsubmit=e=>{
+  e.preventDefault();
+  const segs=list().map(segment);
+  if(segs.some(s=>!s))return;
+  if(segs.reduce((a,s)=>a+s.dist,0)>500000){$('editError').textContent='请将总距离控制在 500 km 以内。';return}
+  const name=$('routeName').value.trim()||'我的赛段';
+  dlg.close();
+  if(key==='current'&&segs.length===route.length&&segs.every((s,i)=>s===route[i])){
+    nameText=name;$('title').textContent=name;$('title').title=name;return;
+  }
+  const from=key==='current'?original:null;
+  const restored=from&&segs.length===from.route.length&&segs.every((s,i)=>s===from.route[i]);
+  setRoute(segs,name,from?(restored?'GPX 自动分段':'GPX 已编辑'):'手动分段',from?from.warnings:[],from);
+ };
+ tab('current');
+};
+$('import').onclick=()=>$('fileGpx').click();
+$('fileGpx').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ $('import').disabled=true;
+ try{
+  const prof=E.routeFromPoints(E.parseGPX(await f.text()));
+  if(!prof.ok)throw Error(prof.error||'没有找到轨迹点');
+  openCrop(prof,f.name.replace(/\.gpx$/i,'')||'已导入赛段');
+ }catch(err){modal('GPX 导入失败','<p>'+esc(err.message)+'。已保留原赛段。</p>')}
+ finally{$('import').disabled=false}
+};
+
+$('recrop').onclick=()=>{
+ const item=importedRoutes.get(route);
+ if(item?.source)openCrop(item.source,item.filename,item.start,item.end,true);
+};
+function openCrop(source,filename,start=0,end=source.total,reopen=false){
+ const pts=source.profile,total=source.total,min=Math.min(10,total);
+ const climbs=E.findClimbs(pts),km=m=>(m/1000).toFixed(3);
+ let low=0,high=total,drag=null;
+ const numeric=(id,label,x)=>'<label>'+label+'<span class="control"><input type="number" inputmode="decimal" id="'+id+'" min="0" max="'+km(total)+'" value="'+km(x)+'" step="0.001"><small>km</small></span></label>';
+ const card=(c,i)=>'<button class="hill" data-hill="'+i+'" aria-pressed="false"><span>'+ico('climb')+'爬坡 '+(i+1)+'<strong>'+fmt(c.grade*100,1)+'%</strong></span><small>'+km(c.start)+' – '+km(c.end)+' km</small><b>'+dist(c.dist)+'　↑ '+Math.round(c.gain)+' m</b></button>';
+ dlg.classList.add('cropDialog');
+ dlg.addEventListener('close',()=>dlg.classList.remove('cropDialog'),{once:true});
+ modal('截取 GPX 路段',
+  '<div class="flex cropFile"><b>'+esc(filename)+'</b><span>全程 '+dist(total)+'</span></div>'+
+  '<section class="cropBox"><div class="headRow"><b>海拔剖面</b><span id="cropAlt"></span><button class="link push" id="zoomCrop">放大选区</button><button class="link" id="zoomOut">查看全程</button></div>'+
+  '<div id="profileSelect" aria-label="拖动框选区间，也可以在下方输入起终点"><svg id="cropSvg" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true"></svg><div id="cropLeft" class="grip"></div><div id="cropRight" class="grip"></div></div>'+
+  '<div class="flex" id="cropTicks"></div></section>'+
+  '<div class="cropTip">在图上拖动框选，或拖动橙色手柄微调起终点。</div>'+
+  '<div class="cropFields">'+numeric('cropStart','起点',start)+numeric('cropEnd','终点',end)+'<button class="link" id="selectAll">'+ico('reset')+'全选</button></div>'+
+  '<div id="cropStats" aria-live="polite"></div>'+
+  '<div class="headRow hillsTitle"><b>自动识别爬坡'+(climbs.length?' · '+climbs.length+' 段':'')+'</b><small>按净爬升排序</small></div>'+
+  (climbs.length?'<div class="hillList">'+climbs.map(card).join('')+'</div>':'<p>未找到连续爬坡，可直接框选或使用全程。识别条件为至少 200 m、净升高 12 m、均坡 2%。</p>')+
+  (source.sourceWarnings?.length?'<p>'+esc(source.sourceWarnings.join(' · '))+'</p>':'')+
+  (reopen&&routeKind==='GPX 已编辑'?'<p>重新应用会根据原始轨迹分段，覆盖手动编辑的分段。</p>':'')+
+  '<div class="foot"><button class="btn" id="cropCancel">取消</button><button class="btn primary" id="applyCrop">应用选段并计算'+ico('right')+'</button></div>');
+ const chart=$('profileSelect'),left=$('cropLeft'),right=$('cropRight'),cards=Array.from(content.querySelectorAll('.hill'));
+ const limit=(x,a,b)=>Math.max(a,Math.min(b,x)),X=m=>1000*(m-low)/(high-low);
+ const pos=e=>{const box=chart.getBoundingClientRect();return e.clientX<=box.left?low:e.clientX>=box.right?high:limit(Math.round(low+(e.clientX-box.left)/box.width*(high-low)),low,high)};
+ function plot(){
+  const a=[{dist:low,ele:E.elevationAt(pts,low)}];let bottom=a[0].ele,top=bottom;
+  for(const p of pts)if(p.dist>low&&p.dist<high)a.push(p);
+  a.push({dist:high,ele:E.elevationAt(pts,high)});
+  for(const p of a){top=Math.max(top,p.ele);bottom=Math.min(bottom,p.ele)}
+  $('cropAlt').textContent=fmt(bottom,0)+' – '+fmt(top,0)+' m';
+  const Y=z=>160-140*(z-bottom)/Math.max(top-bottom,1);
+  let d='';
+  for(let i=0;i<a.length;i+=Math.max(1,Math.ceil(a.length/2000)))d+=(i?'L':'M')+X(a[i].dist).toFixed(2)+' '+Y(a[i].ele).toFixed(2);
+  d+='L1000 '+Y(a[a.length-1].ele).toFixed(2);
+  const hill=(stroke,fill)=>'<path fill="'+fill+'" d="'+d+'V180H0Z"/><path stroke="'+stroke+'" stroke-width="2" vector-effect="non-scaling-stroke" fill="none" d="'+d+'"/>';
+  $('cropSvg').innerHTML='<defs><clipPath id="selClip"><rect id="selRect" y="0" height="180"/></clipPath><linearGradient id="hillShade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ff793d" stop-opacity=".48"/><stop offset="1" stop-color="#ffad7d" stop-opacity=".13"/></linearGradient></defs><path d="M0 45H1000M0 90H1000M0 135H1000" stroke="#dce1e7" stroke-dasharray="5 5"/>'+hill('#98a6b7','#dce3eb')+'<g clip-path="url(#selClip)"><rect width="1000" height="180" fill="#fff5ee"/>'+hill('#fa531a','url(#hillShade)')+'</g>';
+  $('cropTicks').innerHTML=[0,.25,.5,.75,1].map(t=>'<span>'+fmt((low+t*(high-low))/1000,3)+(t===1?' km':'')+'</span>').join('');
+  $('zoomOut').disabled=low===0&&high===total;
+ }
+ function invalid(message){
+  $('cropStats').innerHTML='<span class="cropError">'+esc(message)+'</span>';
+  $('applyCrop').disabled=$('zoomCrop').disabled=true;
+ }
+ function paint(sync=true){
+  if(sync){$('cropStart').value=km(start);$('cropEnd').value=km(end)}
+  left.style.left=X(start)/10+'%';right.style.left=X(end)/10+'%';
+  $('selRect').setAttribute('x',X(start));$('selRect').setAttribute('width',X(end)-X(start));
+  const s=E.sectionStats(pts,start,end);
+  $('cropStats').innerHTML='<span>选段 <b>'+dist(s.dist)+'</b></span><span>爬升 <b>'+Math.round(s.gain)+' m</b></span><span>均坡 <b>'+fmt(s.grade*100,2)+'%</b></span>';
+  $('applyCrop').disabled=false;$('zoomCrop').disabled=end-start>=total-.001;
+  cards.forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(climbs[i].start-start)<.5&&Math.abs(climbs[i].end-end)<.5));
+ }
+ function full(){low=0;high=total;plot();paint()}
+ function resetZoomIfNeeded(){if(start<low||end>high){low=0;high=total;plot()}}
+ function manual(){
+  let a=v('cropStart')*1000,b=v('cropEnd')*1000;
+  if(b===Math.round(total))b=total;
+  if(!Number.isFinite(a+b)||a<0||b>total||b-a<min-1e-7)return invalid('请在全程范围内选择至少 '+fmt(min)+' m，终点应大于起点。');
+  start=a;end=b;resetZoomIfNeeded();paint(false);
+ }
+ $('cropStart').oninput=$('cropEnd').oninput=manual;
+ $('zoomCrop').onclick=()=>{const margin=(end-start)*.1;low=Math.max(0,start-margin);high=Math.min(total,end+margin);plot();paint()};
+ $('zoomOut').onclick=()=>{const invalid=$('applyCrop').disabled;low=0;high=total;plot();paint(!invalid);if(invalid)manual()};
+ $('selectAll').onclick=()=>{start=0;end=total;full()};
+ cards.forEach((b,i)=>b.onclick=()=>{start=climbs[i].start;end=climbs[i].end;full()});
+ chart.onpointerdown=e=>{
+  if(drag||e.button!==0)return;
+  const x=pos(e),tol=(high-low)*(e.pointerType==='touch'?20:12)/chart.clientWidth;
+  const near=Math.min(Math.abs(x-start),Math.abs(x-end))<=tol;
+  const kind=near?(Math.abs(x-start)<Math.abs(x-end)?'left':'right'):'box';
+  drag={id:e.pointerId,kind,x,start,end};
+  chart.setPointerCapture(e.pointerId);e.preventDefault();
+ };
+ chart.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const x=pos(e);
+  if(drag.kind==='left')start=limit(x,low,end-min);
+  else if(drag.kind==='right')end=limit(x,start+min,high);
+  else if(Math.abs(x-drag.x)>=min){start=Math.min(drag.x,x);end=Math.max(drag.x,x)}
+  paint();
+ };
+ chart.onpointercancel=e=>{if(drag&&drag.id===e.pointerId){start=drag.start;end=drag.end;drag=null;paint()}};
+ chart.onpointerup=chart.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+ $('cropCancel').onclick=()=>dlg.close();
+ $('applyCrop').onclick=()=>{
+  try{
+   const sel=E.cropProfile(source,start,end);
+   if(!sel.route.length||E.cleanRoute(sel.route).length!==sel.route.length)throw Error('选段坡度异常，请缩小范围或检查高程。');
+   const data={source,filename,start,end,route:sel.route,warnings:sel.warnings};
+   dlg.close();
+   setRoute(sel.route,reopen?nameText:filename,'GPX 自动分段',sel.warnings,data);
+  }catch(e){invalid(e.message)}
+ };
+ full();
+}
+
+const dlg=$('dialog'),content=$('content');
+function modal(title,html){
+ $('modalTitle').textContent=title;content.innerHTML=html;
+ dlg.setAttribute('aria-labelledby','modalTitle');dlg.showModal();dlg.scrollTop=0;
+}
+$('close').onclick=()=>dlg.close();
+$('examples').onclick=()=>{
+ modal('选择示例赛段',examples.map(([name,arr],i)=>'<button class="option" data-index="'+i+'"><span>'+name+'<small>'+dist(arr.reduce((s,t)=>s+t[0],0))+'　'+arr.map(a=>a[1]+'%').join(' → ')+'</small></span>'+ico('right')+'</button>').join(''));
+ content.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{dlg.close();example(i)});
+};
+$('help').onclick=()=>modal('功率参数怎么填',`
+<h3>临界功率 CP</h3><p>使用功率曲线拟合得到的临界功率。它决定了什么时候开始消耗 W′。只有 FTP 时可先试算，两者并不等同。</p>
+<h3>无氧容量 W′</h3><p>高于 CP 时能额外输出的总功。如果 CP 为 250 W，以 350 W 骑 100 秒就会消耗 10 kJ。这里的 15 kJ 是示例值。</p>
+<h3>W′ 动态恢复</h3><p>低于 CP 时，功率越低、持续越久，恢复越多。智能分配会比较放缓一段能否给下一段爬坡留出更多功率。关闭后只扣除超出 CP 的做功。</p>
+<h3>终点储备</h3><p>例如 15 kJ 预留 10%，到终点时至少剩 1.5 kJ。途中可低于这个值，但不能透支。</p>
+<h3>功率上限</h3><p>配速计划中允许的最高分段功率。模型不限制每段可维持的时长，建议按短坡能持续的功率设定。</p>`);
+$('method').onclick=()=>modal('关于这次预估',`
+<p>根据人车总重、坡度、滚动阻力、风阻和传动效率计算速度。距离和均速按水平距离统计，爬升由正高差累加。下坡超过模拟限速时按制动处理。</p>
+<h3>分段与体力分配</h3><p>GPX 高程约每 10 m 采样并平滑，坡度变化用于分配功率。每段内继续按细分高程计算速度，跨段保留动能。手填或改过的段按平均坡度计算。</p>
+<p>比较恒功率和智能配速。智能配速按 W′ 余额筛选分段功率组合，再按连续速度和实际耗时逐段复算。属于近似搜索，不能保证全局最优。</p>
+<h3>W′ 恢复</h3><p>高于 CP 消耗 W′，等于 CP 维持不变。开启恢复后，低于 CP 时按 Skiba 微分模型估算回补，时间常数为 W′（J）÷（CP − 当前功率）。个体恢复速度和多次冲刺后的疲劳会影响结果。绿色曲线表示恢复，虚线储备仅约束终点。</p>
+<h3>适用范围</h3><p>优先用于短赛段。跟风按设定比例减小风阻。未考虑转弯刹车、阵风或长时间疲劳。图表中功率显示为整数，模型按未取整值计算。顶部图案为装饰，不表示 GPS 轨迹。</p>
+<p>本工具完全在浏览器内运行。仅勾选「记住设置」才会尝试保存骑手数据，GPX 不保存。</p>`);
+$('calibrate').onclick=()=>{
+ const a=estimate();
+ if(!$('height').validity.valid||!$('weight').validity.valid)return $('rider').reportValidity();
+ const config=[['cda','风阻面积 CdA','m²',.05,1.5],['crr','滚阻系数 Crr','',.0001,.08]];
+ let hint='';
+ if(last&&last.constant.ok&&last.params.cda===currentParams().cda&&last.params.crr===currentParams().crr&&$('metrics').style.opacity==='1'){
+   const p=last.params,c=last.constant;
+   const times=[-1,1].map(sign=>E.simulate(route,{...p,cda:p.cda*(1+sign*.15),crr:p.crr*(1+sign*.25)},c.power).time);
+   if(times.every(Number.isFinite))hint='<div class="notice">固定输出 '+fmt(c.power)+' W，同时把当前 CdA 上下调 15%、滚阻上下调 25%，模拟用时从 '+time(times[0])+' 到 '+time(times[1])+'。这组对比仅看阻力影响，未限制 W′。</div>';
+ }
+ modal('阻力估算与校准','<p>按 '+v('height')+' cm、'+v('weight')+' kg 和「'+setupLabel()+'」估算迎风阻力。滚阻按「'+E.surfaces[$('surface').value][0]+'」与「'+(custom.climb?'爬坡装备配置':E.tires[$('tire').value][0])+'」组合取值。</p>'+hint+
+ '<p>以下为经验初值，无法替代实测。已有测试数据时可单独勾选锁定，之后更换配置也会保留手动值。</p>'+
+ '<form id="calForm">'+config.map(([key,label,u,min,max])=>'<label class="check"><input type="checkbox" id="fix'+key+'" '+(custom[key]?'checked':'')+'>手动设置'+label+'<small>自动值 '+a[key]+'</small></label><span class="control"><input type="number" aria-label="'+label+'" class="manualValue" required step="any" id="'+key+'" min="'+min+'" max="'+max+'" value="'+(custom[key]??a[key])+'"><small>'+u+'</small></span>').join('')+
+ (custom.climb?'<p>使用简易计算检查中的车型、装备水平和路面。恢复自动可切换回配速台的常规骑姿和轮胎估算。</p>':'<details><summary>估算依据'+ico('down')+'</summary><p>以 175 cm、70 kg 为参考，四档 CdA 基准为 0.460、0.320、0.275、0.225 m²。保留 0.045 m² 固定项，余下部分乘以 (身高/175)⁰·⁷²⁵ × (体重/70)⁰·⁴²⁵。体型缩放借用体表面积比例，属于简化假设。</p><p>日常公路胎的路面基准依次为 0.0032、0.004、0.006、0.007、0.011。轮胎乘数依次为 0.85、1、1.22、1.45。胎压、温度和真实粗糙度会影响结果。</p></details>')+
+ '<div class="foot"><button type="button" class="btn" id="auto">恢复自动</button><button type="submit" class="btn primary">应用设置</button></div></form>');
+ for(let [key] of config){
+  let check=$('fix'+key),field=$(key);
+  const update=()=>{field.disabled=!check.checked;if(!check.checked)field.value=a[key]};
+  check.onchange=()=>{update();if(check.checked)field.focus()};update();
+ }
+ $('auto').onclick=()=>{custom={};dlg.close();changed(0)};
+ $('calForm').onsubmit=e=>{e.preventDefault();custom=custom.climb?{climb:custom.climb}:{};for(let [k] of config)if($('fix'+k).checked)custom[k]=v(k);dlg.close();changed(0)};
+};
+const storageKey='pacelab-rider-v2';
+$('rider').insertAdjacentHTML('beforeend','<label class="check save"><input type="checkbox" id="remember">在此浏览器记住设置</label>');
+function persist(){
+ try{
+  if(!$('remember').checked){localStorage.removeItem(storageKey);return}
+  if(!$('rider').checkValidity())return;
+  let values={};for(let key in fields)values[key]=v(key);
+  localStorage.setItem(storageKey,JSON.stringify({values,pose,custom,recovery:$('recovery').checked,surface:$('surface').value,tire:$('tire').value}));
+ }catch{if($('remember').checked){$('remember').checked=false;modal('无法记住设置','<p>浏览器未允许保存。本次设置仍然有效。</p>')}}
+}
+function restore(){
+ try{
+  const o=JSON.parse(localStorage.getItem(storageKey));if(!o)return;
+  if(!E.positions[o.pose]||!E.surfaces[o.surface]||!E.tires[o.tire])return;
+  for(let k in fields)if(!Number.isFinite(o.values[k])||o.values[k]<fields[k][3]||o.values[k]>fields[k][4])return;
+  for(let k in fields)$(k).value=o.values[k];
+  pose=o.pose;$('surface').value=o.surface;$('tire').value=o.tire;
+  $('recovery').checked=o.recovery!==false;
+  if(o.custom?.cda>=.05&&o.custom.cda<=1.5)custom.cda=+o.custom.cda;
+  if(o.custom?.crr>=.0001&&o.custom.crr<=.08)custom.crr=+o.custom.crr;
+  if(E.bikes[o.custom?.climb?.type]&&E.kits[o.custom?.climb?.kit])custom.climb=o.custom.climb;
+
+  $('remember').checked=true;
+ }catch{}
+}
+function changed(delay){queue(delay);persist()}
+$('positions').onclick=e=>{const b=e.target.closest('button');if(!b)return;pose=+b.dataset.pose;delete custom.climb;changed(0)};
+$('rider').oninput=e=>{if(e.target.id==='remember'){persist();return}if(e.target.id==='cut'){draft.preset='manual';queue();return}if(e.target.id==='tire')delete custom.climb;changed()};
+$('rider').onsubmit=e=>{e.preventDefault();changed(0)};
+$('reset').onclick=()=>{$('rider').reset();$('riders').oninput();pose=1;custom={};draft.enabled=false;draft.preset='0';draft.omit.clear();changed(0)};
+function settings(open){
+ document.body.classList.toggle('setting',open);
+ for(let k of ['.result','header'])document.querySelector(k).inert=open;
+ $('settings').inert=false;
+ if(open)$('closeSettings').focus();else $('openSettings').focus({preventScroll:true});
+}
+$('openSettings').onclick=()=>settings(true);
+$('closeSettings').onclick=$('btnRun').onclick=()=>{if($('rider').reportValidity())settings(false)};
+$('shade').onclick=()=>settings(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open&&document.body.classList.contains('setting'))settings(false)});
+matchMedia('(max-width:1020px)').onchange=()=>{if(document.body.classList.contains('setting'))settings(false)};
+restore();example(0);
+
+</script>
+</body></html>
